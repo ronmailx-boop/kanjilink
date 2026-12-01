@@ -9,6 +9,7 @@ RAW = "app/build/store/raw"
 OUT = "store/en-US"
 INTER = "/usr/share/fonts/opentype/inter/Inter-{}.otf"
 KANJI = "app/src/main/res/font/noto_sans_jp_bold.otf"
+KANA = "/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf"  # the app font is a kanji subset; kana for the notification mock
 PAPER, INK, MUTED, RED, NIGHT, CREAM = "#F7F3EA", "#1C1B19", "#5E5850", "#C8402F", "#141519", "#F4F1EA"
 
 
@@ -89,30 +90,27 @@ def notification_shot():
     d = ImageDraw.Draw(im)
     d.text((540, 300), "Monday 23 November", font=font("Medium", 40), fill="#C9C5BD", anchor="mm")
     d.text((540, 420), "11:41", font=font("Light", 170), fill=CREAM, anchor="mm")
-    x0, y0, x1, y1 = 48, 640, 1032, 1140
+    x0, y0, x1, y1 = 36, 600, 1044, 1330
     card = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    ImageDraw.Draw(card).rounded_rectangle((x0, y0, x1, y1), 56, fill=(250, 248, 243, 245))
+    ImageDraw.Draw(card).rounded_rectangle((x0, y0, x1, y1), 64, fill=(250, 248, 243, 248))
     im.paste(card, (0, 0), card)
     d = ImageDraw.Draw(im)
-    icon = rounded(Image.open(f"{RAW}/icon-512.png").resize((64, 64), Image.LANCZOS), 32)
-    im.paste(icon, (x0 + 44, y0 + 40), icon)
-    d.text((x0 + 128, y0 + 72), "Kanjilink · now", font=font("Medium", 32), fill=MUTED, anchor="lm")
-    jp = lambda size: ImageFont.truetype(KANJI, size)
-    tx = x0 + 44
-    d.text((tx, y0 + 150), "水", font=jp(56), fill=INK, anchor="lm")
-    d.text((tx + 72, y0 + 150), "  ·  water", font=font("Bold", 46), fill=INK, anchor="lm")
-    d.text((tx, y0 + 228), "スイ", font=jp(38), fill=INK, anchor="lm")
-    w1 = d.textlength("スイ", font=jp(38))
-    d.text((tx + w1, y0 + 228), " sui · ", font=font("Regular", 38), fill=INK, anchor="lm")
-    w2 = w1 + d.textlength(" sui · ", font=font("Regular", 38))
-    d.text((tx + w2, y0 + 228), "みず", font=jp(38), fill=INK, anchor="lm")
-    w3 = w2 + d.textlength("みず", font=jp(38))
-    d.text((tx + w3, y0 + 228), " mizu", font=font("Regular", 38), fill=INK, anchor="lm")
-    d.text((tx, y0 + 292), "JLPT N5 · 4 strokes", font=font("Regular", 36), fill=MUTED, anchor="lm")
+    icon = rounded(Image.open(f"{RAW}/icon-512.png").resize((84, 84), Image.LANCZOS), 42)
+    im.paste(icon, (x0 + 52, y0 + 48), icon)
+    d.text((x0 + 160, y0 + 90), "Kanjilink · now", font=font("Medium", 42), fill=MUTED, anchor="lm")
+    tx = x0 + 56
+    d.text((tx, y0 + 220), "水", font=ImageFont.truetype(KANJI, 84), fill=INK, anchor="lm")
+    d.text((tx + 100, y0 + 220), " ·  water", font=font("Bold", 66), fill=INK, anchor="lm")
+    x, ry = tx, y0 + 330
+    for part, jp in [("スイ", True), (" sui · ", False), ("みず", True), (" mizu", False)]:
+        f = ImageFont.truetype(KANA, 54) if jp else font("Regular", 54)
+        d.text((x, ry), part, font=f, fill=INK, anchor="lm")
+        x += d.textlength(part, font=f)
+    d.text((tx, y0 + 420), "JLPT N5 · 4 strokes", font=font("Regular", 50), fill=MUTED, anchor="lm")
     for i, label in enumerate(["Again", "I know it"]):
-        bx = tx + i * 300
-        d.rounded_rectangle((bx - 8, y0 + 360, bx + 260, y0 + 450), 45, fill="#F0E2DC")
-        d.text((bx + 126, y0 + 405), label, font=font("Bold", 36), fill=RED, anchor="mm")
+        bx = tx + i * 420
+        d.rounded_rectangle((bx - 8, y0 + 520, bx + 380, y0 + 660), 70, fill="#F0E2DC")
+        d.text((bx + 186, y0 + 590), label, font=font("Bold", 52), fill=RED, anchor="mm")
     path = f"{RAW}/notification.png"
     im.save(path)
     return path
