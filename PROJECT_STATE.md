@@ -12,6 +12,7 @@ test purchase OK.
 2. Small follow-up release: upload native debug symbols (Play warning) – add
    `ndk { debugSymbolLevel = "FULL" }` under `defaultConfig` / release in `app/build.gradle.kts`.
 3. After launch: marketing with Buzz Builder (store listing translations ES/PT/FR/DE, posts).
+   - [x] ASO review 1.12.2026: `marketing/reports/2026-12-01-kanjilink-aso.md`; new en-US short + full description approved by Ron and committed to Play 1.12.2026 (`store/en-US/listing.json`). New 7 screenshots (phone frame, notification with Again/I know it, home-screen widget; settings moved last) generated with `tools/make_store_assets.py`, uploaded to Play en-US 1.12.2026 after Ron's approval (verified identical). Next: re-check search ranks on 1.1.2027 (see the ASO report).
    - [x] English promo video 9:16 (27.11.2026): https://www.youtube.com/watch?v=T57MpnJ5s4Q (public),
      on the Play en-US store page. Project `video/promo-916/`, details in `video/README.md`.
 4. Later features: stroke order (KanjiVG), example words (JMdict), translated meanings.
