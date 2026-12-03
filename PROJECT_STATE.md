@@ -15,7 +15,7 @@ test purchase OK.
    - [x] ASO review 1.12.2026: `marketing/reports/2026-12-01-kanjilink-aso.md`; new en-US short + full description approved by Ron and committed to Play 1.12.2026 (`store/en-US/listing.json`). New 7 screenshots (phone frame, notification with Again/I know it, home-screen widget; settings moved last) generated with `tools/make_store_assets.py`, uploaded to Play en-US 1.12.2026 after Ron's approval (verified identical). Next: re-check search ranks on 1.1.2027 (see the ASO report).
    - [x] English promo video 9:16 (27.11.2026): https://www.youtube.com/watch?v=T57MpnJ5s4Q (public),
      on the Play en-US store page. Project `video/promo-916/`, details in `video/README.md`.
-   - [x] Instagram (English) prepared 3.12.2026: `marketing/instagram/README.md` (account details, bio, 9 launch posts with captions, images from `tools/make_instagram_posts.py`). [ ] Ron opens @kanjilink.app and posts them (Reel = promo video file).
+   - [x] Instagram (English) prepared 3.12.2026: `marketing/instagram/README.md` (account details, bio, 9 launch posts with captions, images from `tools/make_instagram_posts.py`). Account @kanjilink.app opened 3.12.2026 (https://www.instagram.com/kanjilink.app/, sign-up vplusstudio.app+kanjilink@gmail.com, business / App Page, bio + picture). [ ] bio link in the Instagram app, 2FA, the 9 launch posts.
 4. Later features: stroke order (KanjiVG), example words (JMdict), translated meanings.
 
 **How releases work:** push to `main` → GitHub Actions "Android build" builds a signed AAB (`kanjilink-release-aab`

@@ -1,7 +1,8 @@
 # Kanjilink on Instagram (English)
 
-Status: **ready to open** (prepared 3.12.2026). Ron opens the account by hand from his phone, following the
-`vplus-publishing` skill (`references/instagram-account.md`). Images: `tools/make_instagram_posts.py`.
+Status: **account opened 3.12.2026**: https://www.instagram.com/kanjilink.app/ (via Vplus Browser; Ron typed the
+confirmation code and password). Done: business account, category App Page (shown), name, bio, profile picture,
+public email. Open: bio link (Instagram allows editing links only in the mobile app), two-step verification, posts. Images: `tools/make_instagram_posts.py`.
 
 ## Account
 | Field | Value |
