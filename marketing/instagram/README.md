@@ -2,7 +2,8 @@
 
 Status: **account opened 3.12.2026**: https://www.instagram.com/kanjilink.app/ (via Vplus Browser; Ron typed the
 confirmation code and password). Done: business account, category App Page (shown), name, bio, profile picture,
-public email. Open: bio link (Instagram allows editing links only in the mobile app), two-step verification, posts. Images: `tools/make_instagram_posts.py`.
+public email. 8 launch posts published 3.12.2026 via Vplus Browser (intro: https://www.instagram.com/kanjilink.app/p/DgfnSavjUXt/).
+Open (Instagram app only): bio link, two-step verification, pin the intro post, the Reel (promo video file). Images: `tools/make_instagram_posts.py`.
 
 ## Account
 | Field | Value |
