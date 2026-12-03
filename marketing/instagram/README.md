@@ -3,7 +3,13 @@
 Status: **account opened 3.12.2026**: https://www.instagram.com/kanjilink.app/ (via Vplus Browser; Ron typed the
 confirmation code and password). Done: business account, category App Page (shown), name, bio, profile picture,
 public email. 8 launch posts published 3.12.2026 via Vplus Browser (intro: https://www.instagram.com/kanjilink.app/p/DgfnSavjUXt/).
-Open (Instagram app only): bio link, two-step verification, pin the intro post, the Reel (promo video file). Images: `tools/make_instagram_posts.py`.
+Open (Instagram app only): bio link, two-step verification, pin the intro post.
+
+**Suspended 3.12.2026** about an hour after creation: the Reel (1080×1920 render of `video/promo-916` with the
+YouTube audio) was refused twice ("could not share"), then Instagram asked for a phone number and a selfie (Ron did
+them). Cause: 8 posts from the browser in ~20 minutes on a brand-new account. Rule since then (global CLAUDE.md,
+`vplus-publishing` skill, Buzz Builder): at most 2–3 posts on a new account's first day, then ~1 a day; stop at the
+first error. The Reel goes up at least one full day after the account is back. Images: `tools/make_instagram_posts.py`.
 
 ## Account
 | Field | Value |
