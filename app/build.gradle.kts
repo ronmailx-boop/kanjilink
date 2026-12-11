@@ -46,6 +46,8 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
+    // Lists the app's languages for Android 13+ (Settings > Apps > Kanjilink > Language).
+    androidResources { generateLocaleConfig = true }
     testOptions { unitTests.isIncludeAndroidResources = true }
 }
 
