@@ -70,6 +70,7 @@ import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -284,7 +285,10 @@ fun FitText(text: String, style: TextStyle, maxLines: Int, modifier: Modifier = 
         content = {},
         modifier = modifier
             .semantics { this.text = AnnotatedString(text) }
-            .drawBehind { laid?.let { drawText(it, color = ink) } },
+            .drawBehind {
+                // The measured text can be narrower than this box: draw it centered, like a centered Text would be.
+                laid?.let { drawText(it, color = ink, topLeft = Offset(((size.width - it.size.width) / 2f).coerceAtLeast(0f), 0f)) }
+            },
     ) { _, c ->
         val result = fitText(measurer, text, base, maxLines, c.maxWidth)
         laid = result
