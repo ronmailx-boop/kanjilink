@@ -16,11 +16,16 @@ test purchase OK.
    - [x] English promo video 9:16 (27.11.2026): https://www.youtube.com/watch?v=T57MpnJ5s4Q (public),
      on the Play en-US store page. Project `video/promo-916/`, details in `video/README.md`.
    - [x] Instagram (English) prepared 3.12.2026: `marketing/instagram/README.md` (account details, bio, 9 launch posts with captions, images from `tools/make_instagram_posts.py`). Account @kanjilink.app opened 3.12.2026 (https://www.instagram.com/kanjilink.app/, sign-up vplusstudio.app+kanjilink@gmail.com, business / App Page, bio + picture). 8 launch posts published 3.12.2026. [ ] Ron in the Instagram app: bio link, 2FA, pin the intro post, Reel (promo video).
-   - [ ] Translations ES/PT/FR (branch `translations-es-pt-fr`, 11.12.2026, Ron chose these three): app text in
+   - [x] Translations ES/PT/FR (branch `translations-es-pt-fr`, 11.12.2026, Ron chose these three): app text in
      `values-es`, `values-pt`, `values-fr`; kanji meanings from KANJIDIC2 (`m_es`/`m_fr`/`m_pt` in kanji.json, rebuilt by the
      "Kanji data" workflow; English fallback where KANJIDIC2 has none); store listings `store/{es-419,es-ES,pt-BR,fr-FR}/listing.json`
      (button and style names match the app text). Merged to main 11.12.2026 with Ron's yes; nothing in Play yet. The release AAB and
      the 4 listings go to Play only after Ron's separate yes. Per-app language picker on Android 13+ (generateLocaleConfig).
+     **In Play 11.12.2026 (Ron approved):** versionCode 34 (0.1.0) is a **draft on Internal testing** with release notes
+     en-US/es-419/es-ES/pt-BR/fr-FR (`store/release-notes-34.md`); new listings es-419, es-ES, pt-BR, fr-FR (text only,
+     graphics fall back to en-US). Verified with `play_check.py`. Meanings coverage: es 2211/2211, fr 1992, pt 1929 (rest English).
+     No in-app language menu: the app follows the phone language; Android 13+ Settings > Apps > Kanjilink > Language.
+     [ ] Ron: roll out the draft on Internal testing, test on the phone, then promote to Production in Play Console.
 4. Later features: stroke order (KanjiVG), example words (JMdict).
 
 **How releases work:** push to `main` → GitHub Actions "Android build" builds a signed AAB (`kanjilink-release-aab`
