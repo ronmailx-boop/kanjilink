@@ -57,6 +57,25 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.graphics.takeOrElse
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -230,11 +249,14 @@ private fun ReadingRow(label: String, kana: List<String>, romaji: List<String>) 
 /** Each button says when this kanji comes back, so the choice is clear. */
 @Composable
 fun AnswerButtons(preview: Pair<String, String>, onAgain: () -> Unit, onKnow: () -> Unit) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        OutlinedButton(onClick = onAgain, modifier = Modifier.weight(1f).heightIn(min = 64.dp)) {
+    // Same height for both, and a moderate corner: a fully rounded button that grows to 3-4 lines looks like a circle.
+    val shape = RoundedCornerShape(24.dp)
+    val padding = PaddingValues(horizontal = 12.dp, vertical = 10.dp)
+    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        OutlinedButton(onClick = onAgain, shape = shape, contentPadding = padding, modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 64.dp)) {
             ButtonLabel(stringResource(R.string.again), stringResource(R.string.in_time, preview.first))
         }
-        Button(onClick = onKnow, modifier = Modifier.weight(1f).heightIn(min = 64.dp)) {
+        Button(onClick = onKnow, shape = shape, contentPadding = padding, modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 64.dp)) {
             ButtonLabel(stringResource(R.string.know_it), stringResource(R.string.in_time, preview.second))
         }
     }
@@ -243,8 +265,53 @@ fun AnswerButtons(preview: Pair<String, String>, onAgain: () -> Unit, onKnow: ()
 @Composable
 private fun ButtonLabel(title: String, caption: String) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(title, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-        Text(caption, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center)
+        FitText(title, LocalTextStyle.current.copy(fontWeight = FontWeight.Bold), maxLines = 2)
+        FitText(caption, MaterialTheme.typography.labelSmall, maxLines = 2)
+    }
+}
+
+/**
+ * Centred text that shrinks (down to 60%) until every word fits on a line and the text fits in [maxLines],
+ * so long words in some languages and large system fonts are neither cut nor broken mid-word.
+ * A plain Layout (not BoxWithConstraints), so it also works inside IntrinsicSize rows.
+ */
+@Composable
+fun FitText(text: String, style: TextStyle, maxLines: Int, modifier: Modifier = Modifier, color: Color = Color.Unspecified) {
+    val measurer = rememberTextMeasurer()
+    val ink = color.takeOrElse { style.color.takeOrElse { LocalContentColor.current } }
+    val base = style.copy(textAlign = TextAlign.Center)
+    var laid by remember { mutableStateOf<TextLayoutResult?>(null) }
+    Layout(
+        content = {},
+        modifier = modifier
+            .semantics { this.text = AnnotatedString(text) }
+            .drawBehind {
+                // The measured text can be narrower than this box: draw it centered, like a centered Text would be.
+                laid?.let { drawText(it, color = ink, topLeft = Offset(((size.width - it.size.width) / 2f).coerceAtLeast(0f), 0f)) }
+            },
+    ) { _, c ->
+        val result = fitText(measurer, text, base, maxLines, c.maxWidth)
+        laid = result
+        val w = if (c.hasBoundedWidth) c.maxWidth else result.size.width
+        layout(w.coerceAtLeast(c.minWidth), result.size.height.coerceIn(c.minHeight, c.maxHeight)) {}
+    }
+}
+
+private fun fitText(measurer: TextMeasurer, text: String, style: TextStyle, maxLines: Int, maxW: Int): TextLayoutResult {
+    val bounded = maxW != Constraints.Infinity
+    val limits = if (bounded) Constraints(maxWidth = maxW) else Constraints()
+    fun measure(s: TextStyle) = measurer.measure(text, s, overflow = TextOverflow.Ellipsis, maxLines = maxLines, constraints = limits)
+    if (!bounded || !style.fontSize.isSp) return measure(style)
+    val words = text.split(' ', '\u00A0').filter { it.isNotEmpty() }
+    val baseSize = style.fontSize.value
+    var size = baseSize
+    while (true) {
+        val scale = size / baseSize
+        val s = style.copy(fontSize = size.sp, lineHeight = if (style.lineHeight.isSp) (style.lineHeight.value * scale).sp else style.lineHeight)
+        val wordsFit = words.all { measurer.measure(it, s, softWrap = false, maxLines = 1).size.width <= maxW }
+        val result = measure(s)
+        if ((wordsFit && !result.hasVisualOverflow) || size <= baseSize * 0.6f) return result
+        size *= 0.92f
     }
 }
 
@@ -550,15 +617,8 @@ private fun Benefit(text: String) {
 private fun Stat(value: String, label: String, modifier: Modifier) {
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(value, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, maxLines = 1)
-        Text(
-            label,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            // Two lines, centred: "day streak", "días seguidos", "jour d'affilée" do not fit one line in a third of the width.
-            maxLines = 2,
-            textAlign = TextAlign.Center,
-            overflow = TextOverflow.Ellipsis,
-        )
+        // A third of the width: "días seguidos", "pendientes", "jour d'affilée" need 2 lines or a smaller size with large fonts.
+        FitText(label, MaterialTheme.typography.bodySmall, maxLines = 2, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

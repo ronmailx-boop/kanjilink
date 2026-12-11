@@ -57,7 +57,7 @@
     <string name="from">De</string>
     <string name="to">Até</string>
     <string name="sec_lock">Tela de bloqueio</string>
-    <string name="lock_toggle">Kanji como papel de parede de bloqueio</string>
+    <string name="lock_toggle">Kanji como papel de parede da tela de bloqueio</string>
     <string name="style">Estilo</string>
     <string name="lock_note">Alguns celulares (por exemplo, com tela de bloqueio personalizada) podem não mostrar. As notificações continuam funcionando.</string>
     <string name="sec_kanji_style">Estilo dos kanji</string>
