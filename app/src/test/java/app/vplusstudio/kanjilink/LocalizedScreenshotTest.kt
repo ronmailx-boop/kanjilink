@@ -58,13 +58,13 @@ class LocalizedScreenshotTest {
         capture("lang-$lang-home-large-font")
     }
 
-    private fun settings(lang: String, selected: String) {
+    private fun settings(lang: String, selected: String, suffix: String = "") {
         compose.setContent {
             KanjilinkTheme {
                 Settings(SettingsState(true, 3, 22, 8, false, 0, 5, 5), {}, {}, {}, language = selected)
             }
         }
-        capture("lang-$lang-settings")
+        capture("lang-$lang-settings$suffix")
     }
 
     @Test @Config(qualifiers = "en-w411dp-h891dp-night-xxhdpi") fun homeEn() = home("en")
@@ -81,4 +81,9 @@ class LocalizedScreenshotTest {
     @Test @Config(qualifiers = "es-w411dp-h2400dp-night-xxhdpi") fun settingsEs() = settings("es", "es")
     @Test @Config(qualifiers = "fr-w411dp-h2400dp-night-xxhdpi") fun settingsFr() = settings("fr", "fr")
     @Test @Config(qualifiers = "pt-rBR-w411dp-h2400dp-night-xxhdpi") fun settingsPt() = settings("pt", "pt")
+
+    @Test @Config(qualifiers = "en-w392dp-h3200dp-night-xxhdpi", fontScale = 1.5f) fun settingsLargeEn() = settings("en", "", "-large-font")
+    @Test @Config(qualifiers = "es-w392dp-h3200dp-night-xxhdpi", fontScale = 1.5f) fun settingsLargeEs() = settings("es", "es", "-large-font")
+    @Test @Config(qualifiers = "fr-w392dp-h3200dp-night-xxhdpi", fontScale = 1.5f) fun settingsLargeFr() = settings("fr", "fr", "-large-font")
+    @Test @Config(qualifiers = "pt-rBR-w392dp-h3200dp-night-xxhdpi", fontScale = 1.5f) fun settingsLargePt() = settings("pt", "pt", "-large-font")
 }
