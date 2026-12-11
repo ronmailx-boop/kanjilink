@@ -16,7 +16,11 @@ test purchase OK.
    - [x] English promo video 9:16 (27.11.2026): https://www.youtube.com/watch?v=T57MpnJ5s4Q (public),
      on the Play en-US store page. Project `video/promo-916/`, details in `video/README.md`.
    - [x] Instagram (English) prepared 3.12.2026: `marketing/instagram/README.md` (account details, bio, 9 launch posts with captions, images from `tools/make_instagram_posts.py`). Account @kanjilink.app opened 3.12.2026 (https://www.instagram.com/kanjilink.app/, sign-up vplusstudio.app+kanjilink@gmail.com, business / App Page, bio + picture). 8 launch posts published 3.12.2026. [ ] Ron in the Instagram app: bio link, 2FA, pin the intro post, Reel (promo video).
-4. Later features: stroke order (KanjiVG), example words (JMdict), translated meanings.
+   - [ ] Translations ES/PT/FR (branch `translations-es-pt-fr`, 11.12.2026, Ron chose these three): app text in
+     `values-es`, `values-pt`, `values-fr`; kanji meanings from KANJIDIC2 (`m_es`/`m_fr`/`m_pt` in kanji.json, rebuilt by the
+     "Kanji data" workflow; English fallback where KANJIDIC2 has none); store listings `store/{es-419,es-ES,pt-BR,fr-FR}/listing.json`
+     (button and style names match the app text). Not merged, nothing in Play. Listings go to Play together with the release.
+4. Later features: stroke order (KanjiVG), example words (JMdict).
 
 **How releases work:** push to `main` → GitHub Actions "Android build" builds a signed AAB (`kanjilink-release-aab`
 artifact, versionCode = run number). Upload to Internal testing with the `vplus-publishing` skill
@@ -79,7 +83,7 @@ artifact, versionCode = run number). Upload to Internal testing with the `vplus-
 - [ ] Privacy policy (English for Play + `docs/legal/` per CLAUDE.md), store listing, screenshots
 - [ ] Trademark check for "Kanjilink" (USPTO, EUIPO)
 - [ ] Stroke order (KanjiVG, CC BY-SA 3.0) and example words (JMdict) – v0.2
-- [ ] Translate meanings/UI: FR, ES, PT
+- [ ] Translate meanings/UI: FR, ES, PT (in progress, branch `translations-es-pt-fr`)
 
 ## Notes
 - Local tests: Robolectric's runtime jar is fetched by Gradle (`copyRobolectricJars`). In the Claude cloud

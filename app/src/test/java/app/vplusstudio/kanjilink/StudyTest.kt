@@ -12,6 +12,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 class StudyTest {
@@ -82,6 +83,20 @@ class StudyTest {
         assertEquals(next, Study.answer(ctx, k.char, known = true)) // 1 day * 2.55 -> "3 days"
         assertEquals("3 days", next)
         assertEquals("10 min", Study.answer(ctx, k.char, known = false))
+    }
+
+    /** Spanish phone: durations come from values-es, and the bundled data has Spanish, French and Portuguese meanings. */
+    @Test
+    @Config(qualifiers = "es")
+    fun spanishDurationsAndTranslatedMeanings() {
+        assertEquals("1 día", Study.formatDays(ctx, 1.0))
+        assertEquals("3 días", Study.formatDays(ctx, 3.0))
+        assertEquals("2 semanas", Study.formatDays(ctx, 14.0))
+        val all = KanjiRepository.all(ctx)
+        for (lang in KanjiRepository.MEANING_LANGS) {
+            assertTrue("no $lang meanings", all.any { it.translatedMeanings[lang]?.isNotEmpty() == true })
+        }
+        assertTrue(KanjiRepository.byChar(ctx, "日")!!.translatedMeanings["es"]!!.isNotEmpty())
     }
 
     @Test

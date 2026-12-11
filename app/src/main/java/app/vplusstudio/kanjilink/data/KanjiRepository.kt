@@ -14,8 +14,14 @@ data class Kanji(
     val kun: List<String>,
     val kunRomaji: List<String>,
     val meanings: List<String>,
+    /** Meanings in other languages from KANJIDIC2, by language code ("es", "fr", "pt"). */
+    val translatedMeanings: Map<String, List<String>> = emptyMap(),
 ) {
-    val meaningLine: String get() = meanings.take(3).joinToString(", ")
+    /** Meanings in the phone's language when KANJIDIC2 has them, otherwise English. */
+    val localMeanings: List<String>
+        get() = translatedMeanings[java.util.Locale.getDefault().language]?.takeIf { it.isNotEmpty() } ?: meanings
+
+    val meaningLine: String get() = localMeanings.take(3).joinToString(", ")
 
     /** "ニチ nichi · ひ hi": first two readings of each kind, skipping forms like みず- that repeat みず. */
     val readingLine: String
@@ -57,6 +63,9 @@ object KanjiRepository {
                     kun = o.getJSONArray("kun").strings(),
                     kunRomaji = o.getJSONArray("kunr").strings(),
                     meanings = o.getJSONArray("m").strings(),
+                    translatedMeanings = MEANING_LANGS.mapNotNull { lang ->
+                        o.optJSONArray("m_$lang")?.strings()?.takeIf { it.isNotEmpty() }?.let { lang to it }
+                    }.toMap(),
                 )
             }
             cache = list
@@ -68,6 +77,9 @@ object KanjiRepository {
 
     /** Study path: from the chosen start level up to N1, easiest first. */
     fun path(context: Context, startLevel: Int): List<Kanji> = all(context).filter { it.level <= startLevel }
+
+    /** Languages whose meanings are bundled (KANJIDIC2 m_lang); the app's own text is translated to the same set. */
+    val MEANING_LANGS = listOf("es", "fr", "pt")
 
     private fun JSONArray.strings(): List<String> = List(length()) { getString(it) }
 }

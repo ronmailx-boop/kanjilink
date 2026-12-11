@@ -42,8 +42,8 @@ class MainActivity : ComponentActivity() {
     private var revealed by mutableStateOf(false)
     private var homeRevealed by mutableStateOf(true)
     private var currentIsNew by mutableStateOf(true)
-    private var homePreview by mutableStateOf("10 min" to "1 day")
-    private var reviewPreview by mutableStateOf("10 min" to "1 day")
+    private var homePreview by mutableStateOf("" to "")
+    private var reviewPreview by mutableStateOf("" to "")
     private var settings by mutableStateOf<SettingsState?>(null)
     private var billingState by mutableStateOf(app.vplusstudio.kanjilink.billing.Billing.State(isPro = false))
     private var freeLevelDone by mutableStateOf(false)
@@ -89,8 +89,8 @@ class MainActivity : ComponentActivity() {
                         isPro = billingState.isPro,
                         price = billingState.price,
                         available = billingState.available,
-                        onBuy = { if (!billing.buy(this)) toast("Google Play is not ready. Please try again in a moment.") },
-                        onRestore = { billing.refreshPurchases(); toast("Checking your purchases…") },
+                        onBuy = { if (!billing.buy(this)) toast(getString(R.string.play_not_ready)) },
+                        onRestore = { billing.refreshPurchases(); toast(getString(R.string.checking_purchases)) },
                         onBack = { screen = paywallReturn; refresh() },
                         onReviewCode = { code -> billing.redeemReviewCode(code) },
                     )
@@ -219,7 +219,7 @@ class MainActivity : ComponentActivity() {
                 }
                 back
             }
-            Toast.makeText(this@MainActivity, "${k.char} · back in $back", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this@MainActivity, getString(R.string.back_in, k.char, back), Toast.LENGTH_SHORT).show()
             if (!advance) {
                 reviewQueue = reviewQueue.drop(1)
                 revealed = false

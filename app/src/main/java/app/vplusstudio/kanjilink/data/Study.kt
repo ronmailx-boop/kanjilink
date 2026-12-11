@@ -1,6 +1,7 @@
 package app.vplusstudio.kanjilink.data
 
 import android.content.Context
+import app.vplusstudio.kanjilink.R
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -145,17 +146,19 @@ object Study {
     @Synchronized
     fun preview(context: Context, char: String): Pair<String, String> {
         val old = cards(context)[char] ?: Card(0, 0.0, 2.5, 0, today())
-        return "10 min" to formatDays(nextInterval(old))
+        return context.getString(R.string.time_10_min) to formatDays(context, nextInterval(old))
     }
 
-    fun formatDays(days: Double): String {
+    /** "1 day", "3 days", "2 weeks", "4 months" or "over a year", in the phone's language. */
+    fun formatDays(context: Context, days: Double): String {
         val d = days.roundToLong().coerceAtLeast(1)
+        val res = context.resources
+        fun q(id: Int, n: Long) = n.toInt().let { res.getQuantityString(id, it, it) }
         return when {
-            d == 1L -> "1 day"
-            d < 14 -> "$d days"
-            d < 60 -> "${(d + 3) / 7} weeks"
-            d < 365 -> "${(d + 15) / 30} months"
-            else -> "over a year"
+            d < 14 -> q(R.plurals.days, d)
+            d < 60 -> q(R.plurals.weeks, (d + 3) / 7)
+            d < 365 -> q(R.plurals.months, (d + 15) / 30)
+            else -> context.getString(R.string.over_a_year)
         }
     }
 
@@ -179,7 +182,7 @@ object Study {
         cards[char] = updated
         save(context, cards)
         touchStreak(context)
-        return if (known) formatDays(updated.intervalDays) else "10 min"
+        return if (known) formatDays(context, updated.intervalDays) else context.getString(R.string.time_10_min)
     }
 
     /** Due kanji for an in-app review session, oldest first. */

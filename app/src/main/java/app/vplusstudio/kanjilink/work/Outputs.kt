@@ -59,7 +59,11 @@ object Outputs {
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle("${k.char}  ·  ${k.meaningLine}")
             .setContentText(k.readingLine)
-            .setStyle(NotificationCompat.BigTextStyle().bigText("${k.readingLine}\nJLPT N${k.level} · ${k.strokes} strokes"))
+            .setStyle(
+                NotificationCompat.BigTextStyle().bigText(
+                    "${k.readingLine}\nJLPT N${k.level} · " + context.resources.getQuantityString(R.plurals.strokes, k.strokes, k.strokes),
+                ),
+            )
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setContentIntent(open)
             .setAutoCancel(true)

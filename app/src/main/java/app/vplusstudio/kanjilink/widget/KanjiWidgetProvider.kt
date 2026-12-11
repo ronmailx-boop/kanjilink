@@ -64,7 +64,7 @@ class KanjiWidgetProvider : AppWidgetProvider() {
                 setImageViewBitmap(R.id.widget_glyph, glyph)
                 setContentDescription(R.id.widget_glyph, k.char)
                 setTextViewText(R.id.widget_level, if (wide) "JLPT N${k.level}" else "N${k.level}")
-                setTextViewText(R.id.widget_meaning, if (wide) k.meaningLine else k.meanings.first())
+                setTextViewText(R.id.widget_meaning, if (wide) k.meaningLine else k.localMeanings.first())
                 setTextViewText(R.id.widget_reading, if (wide) k.readingLine else shortReading(k))
                 setOnClickPendingIntent(R.id.widget_root, open)
             }

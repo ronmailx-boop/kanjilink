@@ -48,6 +48,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -115,7 +118,7 @@ fun Page(
         ) {
             Row(Modifier.fillMaxWidth().heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (onBack != null) {
-                    IconButton(onClick = onBack) { Icon(painterResource(R.drawable.ic_back), contentDescription = "Back") }
+                    IconButton(onClick = onBack) { Icon(painterResource(R.drawable.ic_back), contentDescription = stringResource(R.string.cd_back)) }
                     Spacer(Modifier.width(4.dp))
                 } else {
                     AppMark(32.dp)
@@ -168,7 +171,7 @@ private fun LevelPill(text: String) {
 fun KanjiCard(k: Kanji, reveal: Boolean = true) {
     Panel {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            LevelPill("JLPT N${k.level} · ${k.strokes} ${if (k.strokes == 1) "stroke" else "strokes"}")
+            LevelPill("JLPT N${k.level} · " + pluralStringResource(R.plurals.strokes, k.strokes, k.strokes))
             Text(
                 k.char,
                 style = kanjiStyle().copy(fontSize = 132.sp, lineHeight = 150.sp),
@@ -176,14 +179,14 @@ fun KanjiCard(k: Kanji, reveal: Boolean = true) {
             )
             if (!reveal) {
                 Text(
-                    "What does it mean? How is it read?",
+                    stringResource(R.string.card_question),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(bottom = 8.dp),
                 )
             } else {
                 Text(
-                    k.meanings.take(4).joinToString(", "),
+                    k.localMeanings.take(4).joinToString(", "),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
@@ -228,10 +231,10 @@ private fun ReadingRow(label: String, kana: List<String>, romaji: List<String>) 
 fun AnswerButtons(preview: Pair<String, String>, onAgain: () -> Unit, onKnow: () -> Unit) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         OutlinedButton(onClick = onAgain, modifier = Modifier.weight(1f).heightIn(min = 64.dp)) {
-            ButtonLabel("Again", "in ${preview.first}")
+            ButtonLabel(stringResource(R.string.again), stringResource(R.string.in_time, preview.first))
         }
         Button(onClick = onKnow, modifier = Modifier.weight(1f).heightIn(min = 64.dp)) {
-            ButtonLabel("I know it", "in ${preview.second}")
+            ButtonLabel(stringResource(R.string.know_it), stringResource(R.string.in_time, preview.second))
         }
     }
 }
@@ -251,7 +254,7 @@ fun RevealOrAnswer(revealed: Boolean, preview: Pair<String, String>, onReveal: (
         AnswerButtons(preview, onAgain = { onAnswer(false) }, onKnow = { onAnswer(true) })
     } else {
         Button(onClick = onReveal, modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp)) {
-            ButtonLabel("Show meaning", "Do you remember it?")
+            ButtonLabel(stringResource(R.string.show_meaning), stringResource(R.string.do_you_remember))
         }
     }
 }
@@ -265,41 +268,39 @@ fun Onboarding(isPro: Boolean = false, onUpgrade: () -> Unit = {}, onStart: (lev
         AppMark(72.dp)
         Spacer(Modifier.height(20.dp))
         Text(
-            "Learn kanji every time you look at your phone.",
+            stringResource(R.string.onboarding_title),
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
         )
         Spacer(Modifier.height(8.dp))
         Text(
-            "A new kanji appears on your lock screen, in a widget and in a gentle notification. " +
-                "Tap “I know it” and it comes back in a day, then in a few days, then weeks. " +
-                "Tap “Again” and it comes back in 10 minutes.",
+            stringResource(R.string.onboarding_body),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(24.dp))
         Panel {
-            Text("Start at", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.start_at), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(8.dp))
             ChipRow(listOf(5, 4, 3, 2, 1), level.intValue, { "N$it" }, locked = { !isPro && it != 5 }, onLocked = onUpgrade) {
                 level.intValue = it
             }
             Text(
-                if (isPro) "N5 is the easiest. Not sure? Start at N5." else "N5 (79 kanji) is free. N4 to N1 come with Kanjilink Pro.",
+                stringResource(if (isPro) R.string.onboarding_hint_pro else R.string.onboarding_hint_free),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(20.dp))
-            Text("New kanji per day", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.new_per_day), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(8.dp))
             ChipRow(listOf(3, 5, 10, 15), perDay.intValue, { "$it" }) { perDay.intValue = it }
         }
         Spacer(Modifier.height(24.dp))
         Button(onClick = { onStart(level.intValue, perDay.intValue) }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-            Text("Start learning", fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.start_learning), fontWeight = FontWeight.Bold)
         }
         Spacer(Modifier.height(8.dp))
         Text(
-            "No account. Your progress stays on this phone.",
+            stringResource(R.string.no_account),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -360,14 +361,14 @@ fun Home(
     Page(
         "Kanjilink",
         action = {
-            IconButton(onClick = onSettings) { Icon(painterResource(R.drawable.ic_settings), contentDescription = "Settings") }
+            IconButton(onClick = onSettings) { Icon(painterResource(R.drawable.ic_settings), contentDescription = stringResource(R.string.cd_settings)) }
         },
     ) {
         Panel(tinted = true) {
             Row(Modifier.fillMaxWidth()) {
-                Stat("${stats.streak}", if (stats.streak == 1) "day streak" else "day streak", Modifier.weight(1f))
+                Stat("${stats.streak}", pluralStringResource(R.plurals.day_streak, stats.streak), Modifier.weight(1f))
                 Stat("${stats.learned}/${stats.total}", "N${stats.level}", Modifier.weight(1f))
-                Stat("${stats.due}", "due", Modifier.weight(1f))
+                Stat("${stats.due}", stringResource(R.string.stat_due), Modifier.weight(1f))
             }
             Spacer(Modifier.height(14.dp))
             LinearProgressIndicator(
@@ -380,7 +381,7 @@ fun Home(
         Spacer(Modifier.height(16.dp))
         if (isNew) {
             Text(
-                "NEW KANJI",
+                stringResource(R.string.new_kanji_label),
                 color = MaterialTheme.colorScheme.primary,
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
@@ -393,7 +394,7 @@ fun Home(
         if (stats.due > 0) {
             Spacer(Modifier.height(12.dp))
             OutlinedButton(onClick = onReview, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                Text("Review ${stats.due} due", fontWeight = FontWeight.Bold)
+                Text(pluralStringResource(R.plurals.review_due, stats.due, stats.due), fontWeight = FontWeight.Bold)
             }
         }
         if (!isPro) {
@@ -404,9 +405,9 @@ fun Home(
         Panel(tinted = true) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("Kanji on lock screen", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.lock_title), fontWeight = FontWeight.Bold)
                     Text(
-                        "Replaces your lock-screen wallpaper with the current kanji.",
+                        stringResource(R.string.lock_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -417,7 +418,7 @@ fun Home(
         }
         Spacer(Modifier.height(12.dp))
         Text(
-            "Tip: long-press your home screen → Widgets → Kanjilink to add the widget.",
+            stringResource(R.string.widget_tip),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 4.dp),
@@ -434,18 +435,18 @@ private fun UpgradeCard(freeLevelDone: Boolean, onUpgrade: () -> Unit) {
     ) {
         Column(Modifier.padding(20.dp)) {
             Text(
-                if (freeLevelDone) "You have met all 79 N5 kanji!" else "Ready for more than N5?",
+                stringResource(if (freeLevelDone) R.string.upgrade_done else R.string.upgrade_more),
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSecondaryContainer,
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                "Kanjilink Pro unlocks N4, N3, N2 and N1: 2,132 more kanji. One payment, no subscription.",
+                stringResource(R.string.upgrade_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSecondaryContainer,
             )
             Spacer(Modifier.height(12.dp))
-            Button(onClick = onUpgrade, modifier = Modifier.heightIn(min = 48.dp)) { Text("See Kanjilink Pro", fontWeight = FontWeight.Bold) }
+            Button(onClick = onUpgrade, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.see_pro), fontWeight = FontWeight.Bold) }
         }
     }
 }
@@ -467,17 +468,17 @@ fun Paywall(
                 AppMark(64.dp)
                 Spacer(Modifier.height(16.dp))
                 Text(
-                    if (isPro) "Pro is unlocked. Thank you!" else "Learn every JLPT kanji",
+                    stringResource(if (isPro) R.string.pro_unlocked_title else R.string.pro_title),
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
                 )
             }
             Spacer(Modifier.height(16.dp))
-            Benefit("All 2,211 kanji: JLPT N4, N3, N2 and N1, on top of the free N5")
-            Benefit("Start at any level, on the lock screen, widget and notifications")
-            Benefit("One payment. No subscription, no ads, no account")
-            Benefit("Your progress stays on your phone")
+            Benefit(stringResource(R.string.benefit_1))
+            Benefit(stringResource(R.string.benefit_2))
+            Benefit(stringResource(R.string.benefit_3))
+            Benefit(stringResource(R.string.benefit_4))
         }
         Spacer(Modifier.height(20.dp))
         if (!isPro) {
@@ -486,12 +487,12 @@ fun Paywall(
                 enabled = available && price != null,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
             ) {
-                Text(if (price != null) "Unlock Pro · $price" else "Unlock Pro", fontWeight = FontWeight.Bold)
+                Text(if (price != null) stringResource(R.string.unlock_pro_price, price) else stringResource(R.string.unlock_pro), fontWeight = FontWeight.Bold)
             }
             if (!available || price == null) {
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "Purchases work in the version installed from Google Play.",
+                    stringResource(R.string.purchases_play_only),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -499,10 +500,10 @@ fun Paywall(
                 )
             }
             Spacer(Modifier.height(8.dp))
-            TextButton(onClick = onRestore, modifier = Modifier.fillMaxWidth()) { Text("Restore purchase", fontWeight = FontWeight.Bold) }
+            TextButton(onClick = onRestore, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.restore), fontWeight = FontWeight.Bold) }
             ReviewCode(onReviewCode)
         } else {
-            Button(onClick = onBack, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) { Text("Continue", fontWeight = FontWeight.Bold) }
+            Button(onClick = onBack, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) { Text(stringResource(R.string.continue_label), fontWeight = FontWeight.Bold) }
         }
     }
 }
@@ -515,7 +516,7 @@ private fun ReviewCode(onReviewCode: (String) -> Boolean) {
     val error = remember { androidx.compose.runtime.mutableStateOf(false) }
     if (!open.value) {
         TextButton(onClick = { open.value = true }, modifier = Modifier.fillMaxWidth()) {
-            Text("Have a review code?", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.review_code_link), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         return
     }
@@ -523,17 +524,17 @@ private fun ReviewCode(onReviewCode: (String) -> Boolean) {
     androidx.compose.material3.OutlinedTextField(
         value = code.value,
         onValueChange = { code.value = it; error.value = false },
-        label = { Text("Review code") },
+        label = { Text(stringResource(R.string.review_code)) },
         singleLine = true,
         isError = error.value,
-        supportingText = { if (error.value) Text("This code is not valid.") },
+        supportingText = { if (error.value) Text(stringResource(R.string.review_code_invalid)) },
         modifier = Modifier.fillMaxWidth(),
     )
     Spacer(Modifier.height(8.dp))
     OutlinedButton(
         onClick = { if (!onReviewCode(code.value)) error.value = true },
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-    ) { Text("Apply code", fontWeight = FontWeight.Bold) }
+    ) { Text(stringResource(R.string.apply_code), fontWeight = FontWeight.Bold) }
 }
 
 @Composable
@@ -570,15 +571,15 @@ fun Review(
     onBack: () -> Unit,
     total: Int = remaining,
 ) {
-    Page("Review", onBack = onBack) {
+    Page(stringResource(R.string.review_title), onBack = onBack) {
         if (k == null) {
             Panel {
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                     AppMark(56.dp)
                     Spacer(Modifier.height(16.dp))
-                    Text("All caught up. Nice work!", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.all_caught_up), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(16.dp))
-                    Button(onClick = onBack, modifier = Modifier.heightIn(min = 52.dp)) { Text("Done") }
+                    Button(onClick = onBack, modifier = Modifier.heightIn(min = 52.dp)) { Text(stringResource(R.string.done)) }
                 }
             }
             return@Page
@@ -592,7 +593,7 @@ fun Review(
                 drawStopIndicator = {},
             )
             Spacer(Modifier.width(12.dp))
-            Text("$remaining left", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
+            Text(pluralStringResource(R.plurals.left, remaining, remaining), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
         }
         Spacer(Modifier.height(16.dp))
         KanjiCard(k, reveal = revealed)
@@ -622,30 +623,32 @@ fun Settings(
     onBack: () -> Unit,
     onUpgrade: () -> Unit = {},
 ) {
-    Page("Settings", onBack = onBack) {
-        Section("Notifications") {
-            ToggleRow("Show kanji notifications", s.notificationsOn) { onChange(s.copy(notificationsOn = it)) }
-            Label("New kanji every")
-            ChipRow(listOf(1, 2, 3, 4, 6), s.intervalHours, { "${it}h" }) { onChange(s.copy(intervalHours = it)) }
-            Label("Quiet hours (no notifications)")
-            HourStepper("From", s.quietStart) { onChange(s.copy(quietStart = it)) }
-            HourStepper("To", s.quietEnd) { onChange(s.copy(quietEnd = it)) }
+    Page(stringResource(R.string.settings_title), onBack = onBack) {
+        Section(stringResource(R.string.sec_notifications)) {
+            ToggleRow(stringResource(R.string.show_notifications), s.notificationsOn) { onChange(s.copy(notificationsOn = it)) }
+            Label(stringResource(R.string.new_kanji_every))
+            val hours = stringResource(R.string.hours_short)
+            ChipRow(listOf(1, 2, 3, 4, 6), s.intervalHours, { hours.format(it) }) { onChange(s.copy(intervalHours = it)) }
+            Label(stringResource(R.string.quiet_hours))
+            HourStepper(stringResource(R.string.from), s.quietStart) { onChange(s.copy(quietStart = it)) }
+            HourStepper(stringResource(R.string.to), s.quietEnd) { onChange(s.copy(quietEnd = it)) }
         }
-        Section("Lock screen") {
-            ToggleRow("Kanji as lock-screen wallpaper", s.lockOn) { onChange(s.copy(lockOn = it)) }
-            Label("Style")
-            ChipRow(KanjiRenderer.paletteNames.indices.toList(), s.theme, { KanjiRenderer.paletteNames[it] }) {
+        Section(stringResource(R.string.sec_lock)) {
+            ToggleRow(stringResource(R.string.lock_toggle), s.lockOn) { onChange(s.copy(lockOn = it)) }
+            Label(stringResource(R.string.style))
+            val paletteNames = stringArrayResource(R.array.palette_names)
+            ChipRow(KanjiRenderer.paletteNames.indices.toList(), s.theme, { paletteNames.getOrElse(it) { KanjiRenderer.paletteNames[it] } }) {
                 onChange(s.copy(theme = it))
             }
             Text(
-                "Some phones (for example with a custom lock screen) may not show it. Notifications still work.",
+                stringResource(R.string.lock_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        Section("Kanji style") {
+        Section(stringResource(R.string.sec_kanji_style)) {
             Text(
-                "Sans is clean and closest to handwriting, good for counting strokes. Serif looks like a printed book.",
+                stringResource(R.string.kanji_style_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -654,17 +657,17 @@ fun Settings(
                 KanjiStyleNames.forEachIndexed { i, name -> StyleOption(name, i, selected = s.kanjiStyle == i, Modifier.weight(1f)) { onChange(s.copy(kanjiStyle = i)) } }
             }
         }
-        Section("Study") {
-            Label("Study path starts at")
+        Section(stringResource(R.string.sec_study)) {
+            Label(stringResource(R.string.path_starts))
             ChipRow(listOf(5, 4, 3, 2, 1), s.startLevel, { "N$it" }, locked = { !s.isPro && it != 5 }, onLocked = onUpgrade) {
                 onChange(s.copy(startLevel = it))
             }
-            Label("New kanji per day")
+            Label(stringResource(R.string.new_per_day))
             ChipRow(listOf(3, 5, 10, 15), s.newPerDay, { "$it" }) { onChange(s.copy(newPerDay = it)) }
         }
-        Section("About") {
+        Section(stringResource(R.string.sec_about)) {
             if (!s.isPro) TextButton(onClick = onUpgrade) { Text("Kanjilink Pro", fontWeight = FontWeight.Bold) }
-            TextButton(onClick = onAbout) { Text("Sources & licences", fontWeight = FontWeight.Bold) }
+            TextButton(onClick = onAbout) { Text(stringResource(R.string.sources), fontWeight = FontWeight.Bold) }
         }
     }
 }
@@ -742,7 +745,7 @@ private fun HourStepper(label: String, hour: Int, onChange: (Int) -> Unit) {
 @Composable
 fun About(dataVersion: String, appVersion: String, onBack: () -> Unit) {
     val uri = LocalUriHandler.current
-    Page("Sources & licences", onBack = onBack) {
+    Page(stringResource(R.string.sources), onBack = onBack) {
         Panel {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 AppMark(44.dp)
@@ -750,34 +753,30 @@ fun About(dataVersion: String, appVersion: String, onBack: () -> Unit) {
                 Text("Kanjilink $appVersion", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
             }
             Spacer(Modifier.height(12.dp))
-            Text("Privacy: no account, no ads, no tracking. Your progress is stored only on this phone.")
-            LinkButton("Privacy policy") { uri.openUri("https://kanjilink.vplusstudio.app/privacy") }
-            LinkButton("Terms of use") { uri.openUri("https://kanjilink.vplusstudio.app/terms") }
+            Text(stringResource(R.string.privacy_line))
+            LinkButton(stringResource(R.string.privacy_policy)) { uri.openUri("https://kanjilink.vplusstudio.app/privacy") }
+            LinkButton(stringResource(R.string.terms)) { uri.openUri("https://kanjilink.vplusstudio.app/terms") }
         }
         Spacer(Modifier.height(16.dp))
         Panel {
-            Text(
-                "This app uses the KANJIDIC2 dictionary file (database version $dataVersion). These files are the " +
-                    "property of the Electronic Dictionary Research and Development Group, and are used in conformance " +
-                    "with the Group's licence (Creative Commons Attribution-ShareAlike 4.0).",
-            )
+            Text(stringResource(R.string.kanjidic_notice, dataVersion))
             LinkButton("KANJIDIC Project") { uri.openUri("https://www.edrdg.org/wiki/index.php/KANJIDIC_Project") }
             LinkButton("EDRDG licence") { uri.openUri("https://www.edrdg.org/edrdg/licence.html") }
         }
         Spacer(Modifier.height(16.dp))
         Panel {
-            Text("JLPT N5–N1 kanji lists by Jonathan Waller (tanos.co.uk), via the kanji-data project by David Gouveia (MIT).")
-            LinkButton("Jonathan Waller's JLPT resources") { uri.openUri("http://www.tanos.co.uk/jlpt/") }
+            Text(stringResource(R.string.jlpt_lists))
+            LinkButton(stringResource(R.string.waller_link)) { uri.openUri("http://www.tanos.co.uk/jlpt/") }
             LinkButton("kanji-data") { uri.openUri("https://github.com/davidluzgouveia/kanji-data") }
             Text(
-                "The JLPT has not published official kanji lists since 2010; levels are a study guide only.",
+                stringResource(R.string.jlpt_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         Spacer(Modifier.height(16.dp))
         Panel {
-            Text("Kanji are set in Noto Sans JP and Noto Serif JP (SIL Open Font License 1.1). Icons: Material Icons (Apache 2.0).")
+            Text(stringResource(R.string.fonts_line))
             LinkButton("Noto CJK fonts") { uri.openUri("https://github.com/notofonts/noto-cjk") }
         }
     }

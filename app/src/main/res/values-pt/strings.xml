@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Kanji do Kanjilink</string>
+    <string name="widget_description">O kanji atual com o significado e as leituras</string>
+    <string name="channel_name">Kanji do momento</string>
+    <string name="channel_desc">Um kanji novo a cada poucas horas</string>
+    <string name="again">De novo</string>
+    <string name="know_it">Já sei</string>
+    <string name="wallpaper_failed">Este celular não aceitou o papel de parede da tela de bloqueio. As notificações e o widget continuam funcionando.</string>
+    <string name="cd_back">Voltar</string>
+    <string name="cd_settings">Configurações</string>
+    <string name="card_question">O que significa? Como se lê?</string>
+    <string name="in_time">em %s</string>
+    <string name="show_meaning">Ver significado</string>
+    <string name="do_you_remember">Você lembra?</string>
+    <string name="onboarding_title">Aprenda kanji toda vez que olhar para o celular.</string>
+    <string name="onboarding_body">Um kanji novo aparece na tela de bloqueio, em um widget e em uma notificação discreta. Toque em “Já sei” e ele volta em um dia, depois em alguns dias e depois em semanas. Toque em “De novo” e ele volta em 10 minutos.</string>
+    <string name="start_at">Começar em</string>
+    <string name="onboarding_hint_pro">N5 é o mais fácil. Na dúvida, comece pelo N5.</string>
+    <string name="onboarding_hint_free">N5 (79 kanji) é grátis. Do N4 ao N1 vêm com o Kanjilink Pro.</string>
+    <string name="new_per_day">Kanji novos por dia</string>
+    <string name="start_learning">Começar a aprender</string>
+    <string name="no_account">Sem conta. Seu progresso fica neste celular.</string>
+    <string name="stat_due">pendentes</string>
+    <string name="new_kanji_label">KANJI NOVO</string>
+    <string name="lock_title">Kanji na tela de bloqueio</string>
+    <string name="lock_desc">Troca o papel de parede da tela de bloqueio pelo kanji atual.</string>
+    <string name="widget_tip">Dica: toque e segure a tela inicial → Widgets → Kanjilink para adicionar o widget.</string>
+    <string name="upgrade_done">Você já viu os 79 kanji do N5!</string>
+    <string name="upgrade_more">Pronto para ir além do N5?</string>
+    <string name="upgrade_body">O Kanjilink Pro libera N4, N3, N2 e N1: mais 2.132 kanji. Um único pagamento, sem assinatura.</string>
+    <string name="see_pro">Ver o Kanjilink Pro</string>
+    <string name="pro_unlocked_title">O Pro está liberado. Obrigado!</string>
+    <string name="pro_title">Aprenda todos os kanji do JLPT</string>
+    <string name="benefit_1">Todos os 2.211 kanji: JLPT N4, N3, N2 e N1, além do N5 grátis</string>
+    <string name="benefit_2">Comece em qualquer nível, na tela de bloqueio, no widget e nas notificações</string>
+    <string name="benefit_3">Um único pagamento. Sem assinatura, sem anúncios e sem conta</string>
+    <string name="benefit_4">Seu progresso fica no seu celular</string>
+    <string name="unlock_pro">Liberar o Pro</string>
+    <string name="unlock_pro_price">Liberar o Pro · %s</string>
+    <string name="purchases_play_only">As compras funcionam na versão instalada pelo Google Play.</string>
+    <string name="restore">Restaurar compra</string>
+    <string name="continue_label">Continuar</string>
+    <string name="review_code_link">Tem um código de revisão?</string>
+    <string name="review_code">Código de revisão</string>
+    <string name="review_code_invalid">Este código não é válido.</string>
+    <string name="apply_code">Aplicar código</string>
+    <string name="review_title">Revisão</string>
+    <string name="all_caught_up">Tudo em dia. Bom trabalho!</string>
+    <string name="done">Concluir</string>
+    <string name="settings_title">Configurações</string>
+    <string name="sec_notifications">Notificações</string>
+    <string name="show_notifications">Mostrar notificações de kanji</string>
+    <string name="new_kanji_every">Kanji novo a cada</string>
+    <string name="hours_short">%d h</string>
+    <string name="quiet_hours">Horário silencioso (sem notificações)</string>
+    <string name="from">De</string>
+    <string name="to">Até</string>
+    <string name="sec_lock">Tela de bloqueio</string>
+    <string name="lock_toggle">Kanji como papel de parede de bloqueio</string>
+    <string name="style">Estilo</string>
+    <string name="lock_note">Alguns celulares (por exemplo, com tela de bloqueio personalizada) podem não mostrar. As notificações continuam funcionando.</string>
+    <string name="sec_kanji_style">Estilo dos kanji</string>
+    <string name="kanji_style_desc">Sans é limpa e a mais parecida com a escrita à mão, boa para contar traços. Serif parece um livro impresso.</string>
+    <string name="sec_study">Estudo</string>
+    <string name="path_starts">O estudo começa em</string>
+    <string name="sec_about">Sobre</string>
+    <string name="sources">Fontes e licenças</string>
+    <string name="privacy_line">Privacidade: sem conta, sem anúncios e sem rastreamento. Seu progresso fica salvo só neste celular.</string>
+    <string name="privacy_policy">Política de privacidade</string>
+    <string name="terms">Termos de uso</string>
+    <string name="kanjidic_notice">Este app usa o arquivo de dicionário KANJIDIC2 (versão do banco de dados %s). Esses arquivos são propriedade do Electronic Dictionary Research and Development Group e são usados de acordo com a licença do Grupo (Creative Commons Attribution-ShareAlike 4.0).</string>
+    <string name="jlpt_lists">Listas de kanji JLPT N5–N1 de Jonathan Waller (tanos.co.uk), pelo projeto kanji-data de David Gouveia (MIT).</string>
+    <string name="waller_link">Recursos de JLPT de Jonathan Waller</string>
+    <string name="jlpt_note">O JLPT não publica listas oficiais de kanji desde 2010; os níveis são só um guia de estudo.</string>
+    <string name="fonts_line">Os kanji usam Noto Sans JP e Noto Serif JP (SIL Open Font License 1.1). Ícones: Material Icons (Apache 2.0).</string>
+    <string name="play_not_ready">O Google Play não está pronto. Tente de novo daqui a pouco.</string>
+    <string name="checking_purchases">Verificando suas compras…</string>
+    <string name="back_in">%1$s · volta em %2$s</string>
+    <string name="purchase_failed">A compra não foi concluída. Tente de novo.</string>
+    <string name="pro_thanks">Obrigado! O Kanjilink Pro está liberado.</string>
+    <string name="payment_pending">Seu pagamento está pendente. O Pro é liberado quando ele for concluído.</string>
+    <string name="review_access">Acesso de revisão: o Kanjilink Pro está liberado.</string>
+    <string name="time_10_min">10 min</string>
+    <string name="over_a_year">mais de um ano</string>
+    <plurals name="strokes">
+        <item quantity="one">%d traço</item>
+        <item quantity="many">%d traços</item>
+        <item quantity="other">%d traços</item>
+    </plurals>
+    <plurals name="day_streak">
+        <item quantity="one">dia seguido</item>
+        <item quantity="many">dias seguidos</item>
+        <item quantity="other">dias seguidos</item>
+    </plurals>
+    <plurals name="review_due">
+        <item quantity="one">Revisar %d pendente</item>
+        <item quantity="many">Revisar %d pendentes</item>
+        <item quantity="other">Revisar %d pendentes</item>
+    </plurals>
+    <plurals name="left">
+        <item quantity="one">Falta %d</item>
+        <item quantity="many">Faltam %d</item>
+        <item quantity="other">Faltam %d</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">%d dia</item>
+        <item quantity="many">%d dias</item>
+        <item quantity="other">%d dias</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="one">%d semana</item>
+        <item quantity="many">%d semanas</item>
+        <item quantity="other">%d semanas</item>
+    </plurals>
+    <plurals name="months">
+        <item quantity="one">%d mês</item>
+        <item quantity="many">%d meses</item>
+        <item quantity="other">%d meses</item>
+    </plurals>
+    <string-array name="palette_names">
+        <item>Noite</item>
+        <item>Papel</item>
+        <item>Índigo</item>
+    </string-array>
+</resources>

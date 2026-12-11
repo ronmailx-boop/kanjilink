@@ -36,6 +36,9 @@ KANA = {
 }
 
 
+# Meaning languages bundled besides English (KANJIDIC2 m_lang); the app UI is translated to the same set.
+LANGS = ("es", "fr", "pt")
+
 RADICAL_NO = re.compile(r"radical \(no\.\s*\d+\)")
 
 
@@ -87,6 +90,7 @@ def main(kd2_path, levels_path, out_path):
         misc = ch.find("misc")
         rm = ch.find("reading_meaning")
         on, kun, meanings = [], [], []
+        other = {lang: [] for lang in LANGS}
         if rm is not None:
             for grp in rm.iter("rmgroup"):
                 for r in grp.findall("reading"):
@@ -95,14 +99,17 @@ def main(kd2_path, levels_path, out_path):
                     elif r.get("r_type") == "ja_kun":
                         kun.append(r.text)
                 for m in grp.findall("meaning"):
-                    if m.get("m_lang") is None:
+                    lang = m.get("m_lang")
+                    if lang is None:
                         meanings.append(m.text)
+                    elif lang in other and m.text:
+                        other[lang].append(m.text)
         # "one radical (no.1)" is dictionary bookkeeping, not a meaning learners need.
         plain = [m for m in meanings if not RADICAL_NO.search(m)]
         meanings = plain or meanings
         if not meanings:
             continue
-        out.append({
+        entry = {
             "k": lit,
             "n": levels[lit],
             "s": int(misc.findtext("stroke_count") or 0),
@@ -112,13 +119,22 @@ def main(kd2_path, levels_path, out_path):
             "kun": [okurigana(x) for x in kun],
             "kunr": [okurigana(romaji(x)) for x in kun],
             "m": meanings,
-        })
+        }
+        # Spanish, French and Portuguese meanings where KANJIDIC2 has them; the app falls back to English.
+        for lang, ms in other.items():
+            ms = [m for m in ms if not RADICAL_NO.search(m)]
+            if ms:
+                entry[f"m_{lang}"] = ms
+        out.append(entry)
     # Study order: easiest level first (N5), then by frequency.
     out.sort(key=lambda e: (-e["n"], e["f"], e["s"]))
     json.dump({"source": version, "kanji": out}, open(out_path, "w", encoding="utf-8"),
               ensure_ascii=False, separators=(",", ":"))
     by_level = {n: sum(1 for e in out if e["n"] == n) for n in (5, 4, 3, 2, 1)}
     print(f"wrote {len(out)} kanji {by_level} from KANJIDIC2 {version}")
+    for lang in LANGS:
+        have = {n: sum(1 for e in out if e["n"] == n and f"m_{lang}" in e) for n in (5, 4, 3, 2, 1)}
+        print(f"  meanings in {lang}: {sum(have.values())} of {len(out)} {have}")
 
 
 if __name__ == "__main__":
