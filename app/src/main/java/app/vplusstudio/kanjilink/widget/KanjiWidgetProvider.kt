@@ -12,6 +12,7 @@ import android.util.SizeF
 import android.widget.RemoteViews
 import app.vplusstudio.kanjilink.MainActivity
 import app.vplusstudio.kanjilink.R
+import app.vplusstudio.kanjilink.data.AppLanguage
 import app.vplusstudio.kanjilink.data.Kanji
 import app.vplusstudio.kanjilink.data.Study
 import app.vplusstudio.kanjilink.work.KanjiRenderer
@@ -34,7 +35,8 @@ class KanjiWidgetProvider : AppWidgetProvider() {
     companion object {
         private const val WIDE_MIN_DP = 220
 
-        fun update(context: Context, manager: AppWidgetManager, ids: IntArray) {
+        fun update(base: Context, manager: AppWidgetManager, ids: IntArray) {
+            val context = AppLanguage.wrap(base)
             val k = Study.current(context)
             for (id in ids) {
                 val views = if (Build.VERSION.SDK_INT >= 31) {

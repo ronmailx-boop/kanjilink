@@ -1,0 +1,67 @@
+package app.vplusstudio.kanjilink
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.view.View
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.test.core.app.ApplicationProvider
+import app.vplusstudio.kanjilink.data.KanjiRepository
+import app.vplusstudio.kanjilink.data.Study
+import app.vplusstudio.kanjilink.ui.Home
+import app.vplusstudio.kanjilink.ui.KanjilinkTheme
+import app.vplusstudio.kanjilink.ui.Settings
+import app.vplusstudio.kanjilink.ui.SettingsState
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+
+/** Home and Settings in every app language, dark mode, for a visual check (build/screenshots/lang-*). */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class LocalizedScreenshotTest {
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+    private val out = File("build/screenshots").apply { mkdirs() }
+
+    private fun capture(name: String) {
+        compose.waitForIdle()
+        val v = compose.activity.findViewById<View>(android.R.id.content)
+        val b = Bitmap.createBitmap(v.width, v.height, Bitmap.Config.ARGB_8888)
+        v.draw(Canvas(b))
+        File(out, "$name.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    private fun home(lang: String) {
+        val k = KanjiRepository.all(ApplicationProvider.getApplicationContext()).first { it.char == "国" }
+        compose.setContent {
+            KanjilinkTheme {
+                Home(k, Study.Stats(5, 3, 79, 0, 3, 0), lockOn = false, revealed = true, isNew = true,
+                    preview = "10 min" to "1 day", {}, {}, {}, {}, {})
+            }
+        }
+        capture("lang-$lang-home")
+    }
+
+    private fun settings(lang: String, selected: String) {
+        compose.setContent {
+            KanjilinkTheme {
+                Settings(SettingsState(true, 3, 22, 8, false, 0, 5, 5), {}, {}, {}, language = selected)
+            }
+        }
+        capture("lang-$lang-settings")
+    }
+
+    @Test @Config(qualifiers = "en-w411dp-h891dp-night-xxhdpi") fun homeEn() = home("en")
+    @Test @Config(qualifiers = "es-w411dp-h891dp-night-xxhdpi") fun homeEs() = home("es")
+    @Test @Config(qualifiers = "fr-w411dp-h891dp-night-xxhdpi") fun homeFr() = home("fr")
+    @Test @Config(qualifiers = "pt-rBR-w411dp-h891dp-night-xxhdpi") fun homePt() = home("pt")
+
+    @Test @Config(qualifiers = "en-w411dp-h2400dp-night-xxhdpi") fun settingsEn() = settings("en", "")
+    @Test @Config(qualifiers = "es-w411dp-h2400dp-night-xxhdpi") fun settingsEs() = settings("es", "es")
+    @Test @Config(qualifiers = "fr-w411dp-h2400dp-night-xxhdpi") fun settingsFr() = settings("fr", "fr")
+    @Test @Config(qualifiers = "pt-rBR-w411dp-h2400dp-night-xxhdpi") fun settingsPt() = settings("pt", "pt")
+}

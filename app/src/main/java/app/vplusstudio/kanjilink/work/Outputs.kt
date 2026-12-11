@@ -17,6 +17,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import app.vplusstudio.kanjilink.MainActivity
 import app.vplusstudio.kanjilink.R
+import app.vplusstudio.kanjilink.data.AppLanguage
 import app.vplusstudio.kanjilink.data.Kanji
 import app.vplusstudio.kanjilink.data.Prefs
 import app.vplusstudio.kanjilink.widget.KanjiWidgetProvider
@@ -27,15 +28,17 @@ object Outputs {
     const val CHANNEL = "kanji"
     private const val NOTIFICATION_ID = 1
 
-    fun refreshAll(context: Context, kanji: Kanji, notify: Boolean) {
+    fun refreshAll(base: Context, kanji: Kanji, notify: Boolean) {
+        val context = AppLanguage.wrap(base)
         val prefs = Prefs(context)
         if (notify && prefs.notificationsOn && !prefs.isQuietHour(LocalTime.now().hour)) showNotification(context, kanji)
         if (prefs.lockWallpaperOn) setLockWallpaper(context, kanji)
         updateWidgets(context)
     }
 
-    fun ensureChannel(context: Context) {
+    fun ensureChannel(base: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+        val context = AppLanguage.wrap(base)
         val nm = context.getSystemService(NotificationManager::class.java)
         if (nm.getNotificationChannel(CHANNEL) == null) {
             val ch = NotificationChannel(CHANNEL, context.getString(R.string.channel_name), NotificationManager.IMPORTANCE_DEFAULT)
@@ -46,7 +49,8 @@ object Outputs {
         }
     }
 
-    fun showNotification(context: Context, k: Kanji) {
+    fun showNotification(base: Context, k: Kanji) {
+        val context = AppLanguage.wrap(base)
         if (Build.VERSION.SDK_INT >= 33 &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) return

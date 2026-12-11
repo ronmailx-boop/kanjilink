@@ -51,7 +51,7 @@
     <string name="settings_title">Ajustes</string>
     <string name="sec_notifications">Notificaciones</string>
     <string name="show_notifications">Mostrar notificaciones de kanji</string>
-    <string name="new_kanji_every">Kanji nuevo cada</string>
+    <string name="new_kanji_every">Un kanji nuevo cada</string>
     <string name="hours_short">%d h</string>
     <string name="quiet_hours">Horas de silencio (sin notificaciones)</string>
     <string name="from">Desde</string>
@@ -65,6 +65,8 @@
     <string name="sec_study">Estudio</string>
     <string name="path_starts">El estudio empieza en</string>
     <string name="sec_about">Información</string>
+    <string name="sec_language">Idioma</string>
+    <string name="lang_phone">Idioma del teléfono</string>
     <string name="sources">Fuentes y licencias</string>
     <string name="privacy_line">Privacidad: sin cuenta, sin anuncios y sin rastreo. Tu progreso se guarda solo en este teléfono.</string>
     <string name="privacy_policy">Política de privacidad</string>

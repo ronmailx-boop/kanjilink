@@ -53,7 +53,7 @@
     <string name="show_notifications">Afficher les notifications de kanji</string>
     <string name="new_kanji_every">Nouveau kanji toutes les</string>
     <string name="hours_short">%d h</string>
-    <string name="quiet_hours">Heures calmes (aucune notification)</string>
+    <string name="quiet_hours">Heures de silence (aucune notification)</string>
     <string name="from">De</string>
     <string name="to">À</string>
     <string name="sec_lock">Écran de verrouillage</string>
@@ -65,6 +65,8 @@
     <string name="sec_study">Étude</string>
     <string name="path_starts">Le parcours commence à</string>
     <string name="sec_about">À propos</string>
+    <string name="sec_language">Langue</string>
+    <string name="lang_phone">Langue du téléphone</string>
     <string name="sources">Sources et licences</string>
     <string name="privacy_line">Confidentialité : pas de compte, pas de publicité, pas de suivi. Votre progression est enregistrée uniquement sur ce téléphone.</string>
     <string name="privacy_policy">Politique de confidentialité</string>
