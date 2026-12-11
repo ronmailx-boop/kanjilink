@@ -25,7 +25,9 @@ test purchase OK.
      en-US/es-419/es-ES/pt-BR/fr-FR (`store/release-notes-34.md`); new listings es-419, es-ES, pt-BR, fr-FR (text only,
      graphics fall back to en-US). Verified with `play_check.py`. Meanings coverage: es 2211/2211, fr 1992, pt 1929 (rest English).
      No in-app language menu: the app follows the phone language; Android 13+ Settings > Apps > Kanjilink > Language.
-     [ ] Ron: roll out the draft on Internal testing, test on the phone, then promote to Production in Play Console.
+     [x] 11.12.2026: rolled out to internal testers (Play Console via Vplus Browser, Ron approved); `play_check.py`:
+     internal = 34 completed. Only warning: no native debug symbols (see step 2). Publishing overview: nothing pending.
+     [ ] Ron: test on the phone (Settings > Apps > Kanjilink > Language), then promote 34 to Production in Play Console.
 4. Later features: stroke order (KanjiVG), example words (JMdict).
 
 **How releases work:** push to `main` → GitHub Actions "Android build" builds a signed AAB (`kanjilink-release-aab`
