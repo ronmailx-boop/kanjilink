@@ -66,6 +66,8 @@
     <string name="sec_study">Study</string>
     <string name="path_starts">Study path starts at</string>
     <string name="sec_about">About</string>
+    <string name="sec_language">Language</string>
+    <string name="lang_phone">Phone language</string>
     <string name="sources">Sources &amp; licences</string>
     <string name="privacy_line">Privacy: no account, no ads, no tracking. Your progress is stored only on this phone.</string>
     <string name="privacy_policy">Privacy policy</string>

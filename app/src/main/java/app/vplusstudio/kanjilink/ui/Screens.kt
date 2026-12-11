@@ -62,6 +62,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.vplusstudio.kanjilink.R
+import app.vplusstudio.kanjilink.data.AppLanguage
 import app.vplusstudio.kanjilink.data.Kanji
 import app.vplusstudio.kanjilink.data.Study
 import app.vplusstudio.kanjilink.work.KanjiRenderer
@@ -553,8 +554,9 @@ private fun Stat(value: String, label: String, modifier: Modifier) {
             label,
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1,
-            softWrap = false,
+            // Two lines, centred: "day streak", "días seguidos", "jour d'affilée" do not fit one line in a third of the width.
+            maxLines = 2,
+            textAlign = TextAlign.Center,
             overflow = TextOverflow.Ellipsis,
         )
     }
@@ -622,6 +624,8 @@ fun Settings(
     onAbout: () -> Unit,
     onBack: () -> Unit,
     onUpgrade: () -> Unit = {},
+    language: String = "",
+    onLanguage: (String) -> Unit = {},
 ) {
     Page(stringResource(R.string.settings_title), onBack = onBack) {
         Section(stringResource(R.string.sec_notifications)) {
@@ -664,6 +668,13 @@ fun Settings(
             }
             Label(stringResource(R.string.new_per_day))
             ChipRow(listOf(3, 5, 10, 15), s.newPerDay, { "$it" }) { onChange(s.copy(newPerDay = it)) }
+        }
+        Section(stringResource(R.string.sec_language)) {
+            val phone = stringResource(R.string.lang_phone)
+            val tags = AppLanguage.TAGS
+            ChipRow(tags.indices.toList(), tags.indexOf(language).coerceAtLeast(0), { i ->
+                AppLanguage.NATIVE_NAMES[tags[i]] ?: phone
+            }) { i -> if (tags[i] != language) onLanguage(tags[i]) }
         }
         Section(stringResource(R.string.sec_about)) {
             if (!s.isPro) TextButton(onClick = onUpgrade) { Text("Kanjilink Pro", fontWeight = FontWeight.Bold) }

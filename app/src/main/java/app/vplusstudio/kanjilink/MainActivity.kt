@@ -1,6 +1,7 @@
 package app.vplusstudio.kanjilink
 
 import android.Manifest
+import android.content.Context
 import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
@@ -13,6 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.lifecycleScope
+import app.vplusstudio.kanjilink.data.AppLanguage
 import app.vplusstudio.kanjilink.data.Kanji
 import app.vplusstudio.kanjilink.data.KanjiRepository
 import app.vplusstudio.kanjilink.data.Prefs
@@ -58,6 +60,14 @@ class MainActivity : ComponentActivity() {
             }
         }
 
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(AppLanguage.wrap(newBase))
+
+    /** A language change restarts the activity; keep the screen the user was on. */
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(KEY_SCREEN, screen.name)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -67,6 +77,10 @@ class MainActivity : ComponentActivity() {
         billingState = billing.state
         billing.start()
         screen = if (prefs.onboarded) Screen.Home else Screen.Onboarding
+        savedInstanceState?.getString(KEY_SCREEN)
+            ?.let { name -> Screen.entries.firstOrNull { it.name == name } }
+            ?.takeIf { it == Screen.Settings || it == Screen.About }
+            ?.let { if (prefs.onboarded) screen = it }
         loadSettings()
         refresh()
 
@@ -127,6 +141,8 @@ class MainActivity : ComponentActivity() {
                             s = s,
                             onChange = { applySettings(it) },
                             onAbout = { screen = Screen.About },
+                            language = AppLanguage.get(this),
+                            onLanguage = { AppLanguage.set(this, it) },
                             onBack = { screen = Screen.Home; refresh() },
                             onUpgrade = { openPaywall() },
                         )
@@ -289,6 +305,10 @@ class MainActivity : ComponentActivity() {
                 refresh()
             }
         }
+    }
+
+    private companion object {
+        const val KEY_SCREEN = "screen"
     }
 }
 

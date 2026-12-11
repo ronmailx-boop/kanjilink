@@ -14,7 +14,7 @@ android {
         targetSdk = 36
         // CI passes VERSION_CODE (run number + offset); local builds use 1.
         versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
-        versionName = "0.1.0"
+        versionName = "0.2.0"
     }
 
     signingConfigs {
@@ -33,6 +33,8 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            // Native debug symbols in the AAB, so Play can symbolicate crashes and ANRs.
+            ndk { debugSymbolLevel = "FULL" }
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             if (System.getenv("KEYSTORE_PATH") != null) {
                 signingConfig = signingConfigs.getByName("release")
@@ -48,6 +50,9 @@ android {
     buildFeatures { compose = true }
     // Lists the app's languages for Android 13+ (Settings > Apps > Kanjilink > Language).
     androidResources { generateLocaleConfig = true }
+    // Every language ships in the base APK: Play installs only the phone's languages otherwise,
+    // and a language picked for the app alone (Android 13+ or in-app) would show English text.
+    bundle { language { enableSplit = false } }
     testOptions { unitTests.isIncludeAndroidResources = true }
 }
 
