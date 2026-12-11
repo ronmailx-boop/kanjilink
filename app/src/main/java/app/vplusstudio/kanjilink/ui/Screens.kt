@@ -289,7 +289,7 @@ fun FitText(text: String, style: TextStyle, maxLines: Int, modifier: Modifier = 
         val result = fitText(measurer, text, base, maxLines, c.maxWidth)
         laid = result
         val w = if (c.hasBoundedWidth) c.maxWidth else result.size.width
-        layout(w.coerceAtLeast(c.minWidth), result.size.height.coerceIn(c.minHeight, c.maxHeight))
+        layout(w.coerceAtLeast(c.minWidth), result.size.height.coerceIn(c.minHeight, c.maxHeight)) {}
     }
 }
 
