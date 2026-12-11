@@ -1,7 +1,13 @@
 # Kanjilink: Project State
 
 ## Current Focus
-**Stopped at (11.12.2026):** 0.2.2 (versionCode 54) sent to **Production review** (prepared in Vplus Browser, Ron pressed
+**Stopped at (11.12.2026, end of day):** ES/PT/FR promo videos done and merged (PR #25): public on YouTube
+(ES 4PfIOhCuHRI, PT SiT_a8TEf6Q, FR zw3EgU3m8ow), playlist PLc3dU03OCBh8 (EN+ES+PT+FR), and set as the store video on
+Play es-419, es-ES, pt-BR, fr-FR (verified). Nothing open from this task.
+Next tomorrow: check Google's review of 0.2.2 (below); then marketing in the new languages (e.g. store screenshots
+per language, or posts with the new videos).
+
+**Earlier the same day:** 0.2.2 (versionCode 54) sent to **Production review** (prepared in Vplus Browser, Ron pressed
 Save + "Send for review"; 100% rollout, replaces 0.1.0 (3); summary notes `store/release-notes-54-production.md`; managed
 publishing off = goes live automatically when approved). Verified: `play_check.py` production = 54, internal = 54.
 Next: wait for Google's review e-mail, then check that Production users get 0.2.2 (`play_check.py` + Play page).
