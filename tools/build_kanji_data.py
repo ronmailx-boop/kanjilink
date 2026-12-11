@@ -40,6 +40,7 @@ KANA = {
 LANGS = ("es", "fr", "pt")
 
 RADICAL_NO = re.compile(r"radical \(no\.\s*\d+\)")
+RADICAL_NO_ANY = re.compile(r"\(no\.\s*\d+\)")
 
 
 def kata_to_hira(s):
@@ -121,8 +122,14 @@ def main(kd2_path, levels_path, out_path):
             "m": meanings,
         }
         # Spanish, French and Portuguese meanings where KANJIDIC2 has them; the app falls back to English.
+        english_has_names = any(m[:1].isupper() for m in meanings)
         for lang, ms in other.items():
-            ms = [m for m in ms if not RADICAL_NO.search(m)]
+            # Radical bookkeeping in any language, e.g. "radical un (no. 1)".
+            ms = [m for m in ms if not RADICAL_NO_ANY.search(m)]
+            # Some translations start with a capital ("País", "Ano"); lowercase them unless the
+            # English meanings hold a name (like "Japan"), where the capital may be right.
+            if not english_has_names:
+                ms = [m[:1].lower() + m[1:] if m[:1].isupper() and not m[1:2].isupper() else m for m in ms]
             if ms:
                 entry[f"m_{lang}"] = ms
         out.append(entry)
