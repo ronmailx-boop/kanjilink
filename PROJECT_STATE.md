@@ -1,10 +1,11 @@
 # Kanjilink: Project State
 
 ## Current Focus
-**Stopped at (23.11.2026):** v3 (0.1.0, versionCode 3) sent by Ron from Play Console to **Production review**
-(177 countries + rest of world, managed publishing off = goes live automatically when approved). Everything else in
-Play is done: listing, images, contact details, `kanjilink_pro` active ($4.99), App content forms, internal test v3,
-test purchase OK.
+**Stopped at (11.12.2026):** 0.2.2 (versionCode 54) sent to **Production review** (prepared in Vplus Browser, Ron pressed
+Save + "Send for review"; 100% rollout, replaces 0.1.0 (3); summary notes `store/release-notes-54-production.md`; managed
+publishing off = goes live automatically when approved). Verified: `play_check.py` production = 54, internal = 54.
+Next: wait for Google's review e-mail, then check that Production users get 0.2.2 (`play_check.py` + Play page).
+Earlier (23.11.2026): v3 (0.1.0) went to Production review and is live.
 
 **Next steps:**
 1. Wait for Google's review e-mail. If rejected: read the reason and fix (app access uses the review code; the code is
