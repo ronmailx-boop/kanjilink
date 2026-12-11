@@ -32,8 +32,9 @@ jobs:
           name: kanjilink-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           retention-days: 14
+      # Screenshots (incl. every app language) for a visual check, also on success.
       - uses: actions/upload-artifact@v4
-        if: failure()
+        if: always()
         with:
           name: screenshots
           path: app/build/screenshots/
