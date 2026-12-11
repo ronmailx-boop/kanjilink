@@ -18,7 +18,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download KANJIDIC2 and JLPT levels
         run: |
-          curl -fsSL -o /tmp/kanjidic2.xml.gz https://www.edrdg.org/kanjidic/kanjidic2.xml.gz
+          # EDRDG's own hosts; its main site sometimes does not answer, so try its FTP host too.
+          for u in https://www.edrdg.org/kanjidic/kanjidic2.xml.gz \
+                   http://ftp.edrdg.org/pub/Nihongo/kanjidic2.xml.gz \
+                   http://www.edrdg.org/kanjidic/kanjidic2.xml.gz; do
+            curl -fsSL --connect-timeout 30 --retry 2 -o /tmp/kanjidic2.xml.gz "$u" && break
+          done
+          test -s /tmp/kanjidic2.xml.gz
           gunzip -f /tmp/kanjidic2.xml.gz
           curl -fsSL -o /tmp/kanji-data.json https://raw.githubusercontent.com/davidluzgouveia/kanji-data/master/kanji.json
       - name: Build kanji.json
