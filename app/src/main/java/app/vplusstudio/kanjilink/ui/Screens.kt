@@ -57,6 +57,14 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -230,11 +238,14 @@ private fun ReadingRow(label: String, kana: List<String>, romaji: List<String>) 
 /** Each button says when this kanji comes back, so the choice is clear. */
 @Composable
 fun AnswerButtons(preview: Pair<String, String>, onAgain: () -> Unit, onKnow: () -> Unit) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        OutlinedButton(onClick = onAgain, modifier = Modifier.weight(1f).heightIn(min = 64.dp)) {
+    // Same height for both, and a moderate corner: a fully rounded button that grows to 3-4 lines looks like a circle.
+    val shape = RoundedCornerShape(24.dp)
+    val padding = PaddingValues(horizontal = 12.dp, vertical = 10.dp)
+    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        OutlinedButton(onClick = onAgain, shape = shape, contentPadding = padding, modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 64.dp)) {
             ButtonLabel(stringResource(R.string.again), stringResource(R.string.in_time, preview.first))
         }
-        Button(onClick = onKnow, modifier = Modifier.weight(1f).heightIn(min = 64.dp)) {
+        Button(onClick = onKnow, shape = shape, contentPadding = padding, modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 64.dp)) {
             ButtonLabel(stringResource(R.string.know_it), stringResource(R.string.in_time, preview.second))
         }
     }
@@ -243,8 +254,45 @@ fun AnswerButtons(preview: Pair<String, String>, onAgain: () -> Unit, onKnow: ()
 @Composable
 private fun ButtonLabel(title: String, caption: String) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(title, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-        Text(caption, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center)
+        FitText(title, LocalTextStyle.current.copy(fontWeight = FontWeight.Bold), maxLines = 2)
+        FitText(caption, MaterialTheme.typography.labelSmall, maxLines = 2)
+    }
+}
+
+/**
+ * Centred text that shrinks (down to 60%) until every word fits on a line and the text fits in [maxLines],
+ * so long words in some languages and large system fonts are neither cut nor broken mid-word.
+ */
+@Composable
+fun FitText(text: String, style: TextStyle, maxLines: Int, modifier: Modifier = Modifier, color: Color = Color.Unspecified) {
+    BoxWithConstraints(modifier) {
+        val maxW = constraints.maxWidth
+        val measurer = rememberTextMeasurer()
+        val fitted = remember(text, style, maxW, maxLines) {
+            if (maxW == Constraints.Infinity || !style.fontSize.isSp) return@remember style
+            val base = style.fontSize.value
+            var size = base
+            var s = style
+            val words = text.split(' ', '\u00A0').filter { it.isNotEmpty() }
+            while (true) {
+                val scale = size / base
+                s = style.copy(fontSize = size.sp, lineHeight = if (style.lineHeight.isSp) (style.lineHeight.value * scale).sp else style.lineHeight)
+                val wordsFit = words.all { measurer.measure(it, s, softWrap = false, maxLines = 1).size.width <= maxW }
+                val lines = measurer.measure(text, s, constraints = Constraints(maxWidth = maxW)).lineCount
+                if ((wordsFit && lines <= maxLines) || size <= base * 0.6f) break
+                size *= 0.92f
+            }
+            s
+        }
+        Text(
+            text,
+            style = fitted,
+            color = color,
+            maxLines = maxLines,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
     }
 }
 
@@ -550,15 +598,8 @@ private fun Benefit(text: String) {
 private fun Stat(value: String, label: String, modifier: Modifier) {
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(value, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, maxLines = 1)
-        Text(
-            label,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            // Two lines, centred: "day streak", "días seguidos", "jour d'affilée" do not fit one line in a third of the width.
-            maxLines = 2,
-            textAlign = TextAlign.Center,
-            overflow = TextOverflow.Ellipsis,
-        )
+        // A third of the width: "días seguidos", "pendientes", "jour d'affilée" need 2 lines or a smaller size with large fonts.
+        FitText(label, MaterialTheme.typography.bodySmall, maxLines = 2, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

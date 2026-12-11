@@ -46,6 +46,18 @@ class LocalizedScreenshotTest {
         capture("lang-$lang-home")
     }
 
+    /** Large system font (as on Ron's phone): stat labels and answer buttons must not be cut or break mid-word. */
+    private fun homeLarge(lang: String) {
+        val k = KanjiRepository.all(ApplicationProvider.getApplicationContext()).first { it.char == "国" }
+        compose.setContent {
+            KanjilinkTheme {
+                Home(k, Study.Stats(5, 3, 79, 0, 3, 0), lockOn = false, revealed = true, isNew = true,
+                    preview = "10 min" to "1 " + mapOf("en" to "day", "es" to "día", "fr" to "jour", "pt" to "dia").getValue(lang), {}, {}, {}, {}, {})
+            }
+        }
+        capture("lang-$lang-home-large-font")
+    }
+
     private fun settings(lang: String, selected: String) {
         compose.setContent {
             KanjilinkTheme {
@@ -59,6 +71,11 @@ class LocalizedScreenshotTest {
     @Test @Config(qualifiers = "es-w411dp-h891dp-night-xxhdpi") fun homeEs() = home("es")
     @Test @Config(qualifiers = "fr-w411dp-h891dp-night-xxhdpi") fun homeFr() = home("fr")
     @Test @Config(qualifiers = "pt-rBR-w411dp-h891dp-night-xxhdpi") fun homePt() = home("pt")
+
+    @Test @Config(qualifiers = "en-w392dp-h1800dp-night-xxhdpi", fontScale = 1.5f) fun homeLargeEn() = homeLarge("en")
+    @Test @Config(qualifiers = "es-w392dp-h1800dp-night-xxhdpi", fontScale = 1.5f) fun homeLargeEs() = homeLarge("es")
+    @Test @Config(qualifiers = "fr-w392dp-h1800dp-night-xxhdpi", fontScale = 1.5f) fun homeLargeFr() = homeLarge("fr")
+    @Test @Config(qualifiers = "pt-rBR-w392dp-h1800dp-night-xxhdpi", fontScale = 1.5f) fun homeLargePt() = homeLarge("pt")
 
     @Test @Config(qualifiers = "en-w411dp-h2400dp-night-xxhdpi") fun settingsEn() = settings("en", "")
     @Test @Config(qualifiers = "es-w411dp-h2400dp-night-xxhdpi") fun settingsEs() = settings("es", "es")
