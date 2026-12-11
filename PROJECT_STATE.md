@@ -41,7 +41,11 @@ test purchase OK.
      wording; large-font screenshot tests (`lang-*-home-large-font.png`, fontScale 1.5). In Play 11.12.2026 (Ron approved):
      49 **rolled out on Internal testing** (notes `store/release-notes-49.md`), verified: internal = 49 completed,
      production = 3 unchanged.
-     [ ] Ron: update from Play, check large font in es/fr/pt, then promote 49 to Production in Play Console.
+     [x] Ron checked 49 on the phone (11.12.2026), large font in en/es/fr/pt: all OK.
+     [ ] Ron: promote 49 to Production in Play Console.
+   - [x] 0.2.2 (branch, not built for Play yet): quiet-hours From/To labels share the width of the wider label, so the
+     two hour pickers line up (were off in English); large-font Settings screenshot tests (`lang-*-settings-large-font.png`).
+     Next: Play upload only after Ron asks (49 can go to Production first).
 4. Later features: stroke order (KanjiVG), example words (JMdict).
 
 **How releases work:** push to `main` → GitHub Actions "Android build" builds a signed AAB (`kanjilink-release-aab`
