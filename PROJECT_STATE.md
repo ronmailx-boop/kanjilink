@@ -15,6 +15,11 @@ Earlier (23.11.2026): v3 (0.1.0) went to Production review and is live.
    - [x] ASO review 1.12.2026: `marketing/reports/2026-12-01-kanjilink-aso.md`; new en-US short + full description approved by Ron and committed to Play 1.12.2026 (`store/en-US/listing.json`). New 7 screenshots (phone frame, notification with Again/I know it, home-screen widget; settings moved last) generated with `tools/make_store_assets.py`, uploaded to Play en-US 1.12.2026 after Ron's approval (verified identical). Next: re-check search ranks on 1.1.2027 (see the ASO report).
    - [x] English promo video 9:16 (27.11.2026): https://www.youtube.com/watch?v=T57MpnJ5s4Q (public),
      on the Play en-US store page. Project `video/promo-916/`, details in `video/README.md`.
+   - [x] Promo videos ES / PT-BR / FR 9:16 (11.12.2026, Ron approved public + Play): app screens and on-screen text in each
+     language (`video/make_localized.py`, `tools/make_video_screens.py`, `VideoScreensTest`), ElevenLabs voices Renata / Mayla / Camille.
+     ES https://www.youtube.com/watch?v=4PfIOhCuHRI (Play es-419 + es-ES), PT https://www.youtube.com/watch?v=SiT_a8TEf6Q (Play pt-BR),
+     FR https://www.youtube.com/watch?v=zw3EgU3m8ow (Play fr-FR); all public. Playlist "Kanjilink – Learn Japanese Kanji"
+     (EN, ES, PT, FR; titles localized en/es/pt/fr): https://www.youtube.com/playlist?list=PLc3dU03OCBh8. Verified with `play_check.py`.
    - [x] Instagram (English) prepared 3.12.2026: `marketing/instagram/README.md` (account details, bio, 9 launch posts with captions, images from `tools/make_instagram_posts.py`). Account @kanjilink.app opened 3.12.2026 (https://www.instagram.com/kanjilink.app/, sign-up vplusstudio.app+kanjilink@gmail.com, business / App Page, bio + picture). 8 launch posts published 3.12.2026. [ ] Ron in the Instagram app: bio link, 2FA, pin the intro post, Reel (promo video).
    - [x] Translations ES/PT/FR (branch `translations-es-pt-fr`, 11.12.2026, Ron chose these three): app text in
      `values-es`, `values-pt`, `values-fr`; kanji meanings from KANJIDIC2 (`m_es`/`m_fr`/`m_pt` in kanji.json, rebuilt by the
