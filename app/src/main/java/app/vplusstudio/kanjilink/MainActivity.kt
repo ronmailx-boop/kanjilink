@@ -225,6 +225,8 @@ class MainActivity : ComponentActivity() {
                 revealed = false
             }
             refresh()
+            // After 7 "I know it" answers (app or notification), ask once for a Play rating.
+            if (known) RatingPrompt.maybeAsk(this@MainActivity, RatingPrompt.count(this@MainActivity, "known") >= 7)
         }
     }
 

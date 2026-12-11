@@ -177,6 +177,7 @@ object Study {
             old.copy(due = now + 10 * MINUTE, intervalDays = 0.0, ease = max(1.3, old.ease - 0.2), reps = old.reps + 1)
         }
         cards[char] = updated
+        if (known) app.vplusstudio.kanjilink.RatingPrompt.bump(context, "known")
         save(context, cards)
         touchStreak(context)
         return if (known) formatDays(updated.intervalDays) else "10 min"
