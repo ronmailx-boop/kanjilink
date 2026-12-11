@@ -57,6 +57,17 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.graphics.takeOrElse
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.graphics.Color
@@ -64,7 +75,6 @@ import androidx.compose.material3.LocalTextStyle
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -262,37 +272,42 @@ private fun ButtonLabel(title: String, caption: String) {
 /**
  * Centred text that shrinks (down to 60%) until every word fits on a line and the text fits in [maxLines],
  * so long words in some languages and large system fonts are neither cut nor broken mid-word.
+ * A plain Layout (not BoxWithConstraints), so it also works inside IntrinsicSize rows.
  */
 @Composable
 fun FitText(text: String, style: TextStyle, maxLines: Int, modifier: Modifier = Modifier, color: Color = Color.Unspecified) {
-    BoxWithConstraints(modifier) {
-        val maxW = constraints.maxWidth
-        val measurer = rememberTextMeasurer()
-        val fitted = remember(text, style, maxW, maxLines) {
-            if (maxW == Constraints.Infinity || !style.fontSize.isSp) return@remember style
-            val base = style.fontSize.value
-            var size = base
-            var s = style
-            val words = text.split(' ', '\u00A0').filter { it.isNotEmpty() }
-            while (true) {
-                val scale = size / base
-                s = style.copy(fontSize = size.sp, lineHeight = if (style.lineHeight.isSp) (style.lineHeight.value * scale).sp else style.lineHeight)
-                val wordsFit = words.all { measurer.measure(it, s, softWrap = false, maxLines = 1).size.width <= maxW }
-                val lines = measurer.measure(text, s, constraints = Constraints(maxWidth = maxW)).lineCount
-                if ((wordsFit && lines <= maxLines) || size <= base * 0.6f) break
-                size *= 0.92f
-            }
-            s
-        }
-        Text(
-            text,
-            style = fitted,
-            color = color,
-            maxLines = maxLines,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth(),
-        )
+    val measurer = rememberTextMeasurer()
+    val ink = color.takeOrElse { style.color.takeOrElse { LocalContentColor.current } }
+    val base = style.copy(textAlign = TextAlign.Center)
+    var laid by remember { mutableStateOf<TextLayoutResult?>(null) }
+    Layout(
+        content = {},
+        modifier = modifier
+            .semantics { this.text = AnnotatedString(text) }
+            .drawBehind { laid?.let { drawText(it, color = ink) } },
+    ) { _, c ->
+        val result = fitText(measurer, text, base, maxLines, c.maxWidth)
+        laid = result
+        val w = if (c.hasBoundedWidth) c.maxWidth else result.size.width
+        layout(w.coerceAtLeast(c.minWidth), result.size.height.coerceIn(c.minHeight, c.maxHeight))
+    }
+}
+
+private fun fitText(measurer: TextMeasurer, text: String, style: TextStyle, maxLines: Int, maxW: Int): TextLayoutResult {
+    val bounded = maxW != Constraints.Infinity
+    val limits = if (bounded) Constraints(maxWidth = maxW) else Constraints()
+    fun measure(s: TextStyle) = measurer.measure(text, s, overflow = TextOverflow.Ellipsis, maxLines = maxLines, constraints = limits)
+    if (!bounded || !style.fontSize.isSp) return measure(style)
+    val words = text.split(' ', '\u00A0').filter { it.isNotEmpty() }
+    val baseSize = style.fontSize.value
+    var size = baseSize
+    while (true) {
+        val scale = size / baseSize
+        val s = style.copy(fontSize = size.sp, lineHeight = if (style.lineHeight.isSp) (style.lineHeight.value * scale).sp else style.lineHeight)
+        val wordsFit = words.all { measurer.measure(it, s, softWrap = false, maxLines = 1).size.width <= maxW }
+        val result = measure(s)
+        if ((wordsFit && !result.hasVisualOverflow) || size <= baseSize * 0.6f) return result
+        size *= 0.92f
     }
 }
 
