@@ -46,7 +46,12 @@ test purchase OK.
      the two hour pickers line up (were off in English); large-font Settings screenshot tests
      (`lang-*-settings-large-font.png`). In Play 11.12.2026 (Ron approved): 54 **rolled out on Internal testing**
      (notes `store/release-notes-54.md`), verified: internal = 54 completed, production = 3 unchanged.
-     [ ] Ron: update from Play, then promote 54 (includes all 49 fixes) to Production in Play Console.
+     [x] Ron updated from Play and checked: hours line up (11.12.2026).
+     [x] 54 promoted to **Production** (11.12.2026): Claude prepared it in Ron's Vplus Browser, Ron pressed Save and
+     "Send for review". Full rollout (100%), replaces 3 (0.1.0). Production notes = summary of everything since 0.1.0
+     (languages, Settings > Language, large-font fixes), en-US/es-419/es-ES/fr-FR/pt-BR. Verified via API:
+     production = 54 completed; Publishing overview = "changes in review", managed publishing off (goes live when approved).
+     [ ] Wait for Google's review of 54; then check that production users get 0.2.2.
 4. Later features: stroke order (KanjiVG), example words (JMdict).
 
 **How releases work:** push to `main` → GitHub Actions "Android build" builds a signed AAB (`kanjilink-release-aab`
@@ -89,7 +94,7 @@ artifact, versionCode = run number). Upload to Internal testing with the `vplus-
 - [x] versionCode 3 (review code) rolled out to Internal testing; test purchase of Pro worked on Ron's phone (23.11.2026)
 - [x] Ron filled the App content forms (app access with review code, content rating, target audience 13+, ads,
       data safety, privacy, business status + terms URL) – the API cannot read them; check the Dashboard
-- [ ] Ron: promote to Production when ready (API has no Production permission)
+- [x] Ron: promote to Production when ready (API has no Production permission): 54 sent for review 11.12.2026
 
 ## Next
 - [x] First test on Ron's phone: works (2026-11-23)
