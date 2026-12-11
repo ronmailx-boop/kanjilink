@@ -9,8 +9,7 @@ test purchase OK.
 **Next steps:**
 1. Wait for Google's review e-mail. If rejected: read the reason and fix (app access uses the review code; the code is
    only in Play Console's App access form and in Ron's file `kanjilink-review-code.txt`).
-2. Small follow-up release: upload native debug symbols (Play warning) – add
-   `ndk { debugSymbolLevel = "FULL" }` under `defaultConfig` / release in `app/build.gradle.kts`.
+2. [x] Native debug symbols: tried in 0.2.0, nothing to upload (only a stripped androidx lib). Warning can be ignored.
 3. After launch: marketing with Buzz Builder (store listing translations ES/PT/FR/DE, posts).
    - [x] ASO review 1.12.2026: `marketing/reports/2026-12-01-kanjilink-aso.md`; new en-US short + full description approved by Ron and committed to Play 1.12.2026 (`store/en-US/listing.json`). New 7 screenshots (phone frame, notification with Again/I know it, home-screen widget; settings moved last) generated with `tools/make_store_assets.py`, uploaded to Play en-US 1.12.2026 after Ron's approval (verified identical). Next: re-check search ranks on 1.1.2027 (see the ASO report).
    - [x] English promo video 9:16 (27.11.2026): https://www.youtube.com/watch?v=T57MpnJ5s4Q (public),
@@ -27,7 +26,16 @@ test purchase OK.
      No in-app language menu: the app follows the phone language; Android 13+ Settings > Apps > Kanjilink > Language.
      [x] 11.12.2026: rolled out to internal testers (Play Console via Vplus Browser, Ron approved); `play_check.py`:
      internal = 34 completed. Only warning: no native debug symbols (see step 2). Publishing overview: nothing pending.
-     [ ] Ron: test on the phone (Settings > Apps > Kanjilink > Language), then promote 34 to Production in Play Console.
+     Ron's phone test of 34: es/fr OK; pt showed English UI text (Play installed only the phone's language split);
+     stat labels were cut ("day str…", "días se…", "jour d'a…").
+   - [x] 0.2.0 (versionCode 41, PR #17, 11.12.2026): language split off (`bundle.language.enableSplit = false`), in-app
+     Settings > Language (phone / en / es / fr / pt; Android 13+ = system per-app language, older = prefs + `AppLanguage.wrap`),
+     stat labels wrap to 2 lines, es/pt "Un/Um kanji nuevo/novo cada", fr "Heures de silence", `LocalizedScreenshotTest`.
+     `ndk.debugSymbolLevel` is set but no symbols are produced: the only native lib is androidx `libandroidx.graphics.path.so`
+     (shipped stripped), so Play's symbols warning stays; ignore it.
+     In Play 11.12.2026 (Ron approved): 41 **rolled out on Internal testing** via the API (release notes
+     `store/release-notes-41.md`), verified with `play_check.py`. Tester link: https://play.google.com/apps/internaltest/4700108984090628208
+     [ ] Ron: update from Play, check Portuguese and Settings > Language, then promote 41 to Production in Play Console.
 4. Later features: stroke order (KanjiVG), example words (JMdict).
 
 **How releases work:** push to `main` → GitHub Actions "Android build" builds a signed AAB (`kanjilink-release-aab`
