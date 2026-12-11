@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -70,6 +69,7 @@ import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.LocalTextStyle
@@ -694,8 +694,16 @@ fun Settings(
             val hours = stringResource(R.string.hours_short)
             ChipRow(listOf(1, 2, 3, 4, 6), s.intervalHours, { hours.format(it) }) { onChange(s.copy(intervalHours = it)) }
             Label(stringResource(R.string.quiet_hours))
-            HourStepper(stringResource(R.string.from), s.quietStart) { onChange(s.copy(quietStart = it)) }
-            HourStepper(stringResource(R.string.to), s.quietEnd) { onChange(s.copy(quietEnd = it)) }
+            val from = stringResource(R.string.from)
+            val to = stringResource(R.string.to)
+            // Both rows get the width of the wider label, so the two hour pickers line up.
+            val measurer = rememberTextMeasurer()
+            val style = LocalTextStyle.current
+            val labelWidth = with(LocalDensity.current) {
+                maxOf(measurer.measure(from, style).size.width, measurer.measure(to, style).size.width).toDp()
+            }.coerceAtLeast(56.dp)
+            HourStepper(from, labelWidth, s.quietStart) { onChange(s.copy(quietStart = it)) }
+            HourStepper(to, labelWidth, s.quietEnd) { onChange(s.copy(quietEnd = it)) }
         }
         Section(stringResource(R.string.sec_lock)) {
             ToggleRow(stringResource(R.string.lock_toggle), s.lockOn) { onChange(s.copy(lockOn = it)) }
@@ -793,14 +801,14 @@ private fun ToggleRow(label: String, checked: Boolean, onChange: (Boolean) -> Un
 /** "From  –  22:00  +". On a narrow screen the buttons move under the label instead of being squeezed. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun HourStepper(label: String, hour: Int, onChange: (Int) -> Unit) {
+private fun HourStepper(label: String, labelWidth: Dp, hour: Int, onChange: (Int) -> Unit) {
     val pad = androidx.compose.foundation.layout.PaddingValues(0.dp)
     FlowRow(
         Modifier.fillMaxWidth().padding(vertical = 2.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(label, Modifier.widthIn(min = 56.dp), softWrap = false)
+        Text(label, Modifier.width(labelWidth), softWrap = false)
         Row(verticalAlignment = Alignment.CenterVertically) {
             OutlinedButton(onClick = { onChange((hour + 23) % 24) }, modifier = Modifier.size(48.dp), contentPadding = pad) {
                 Text("–", fontWeight = FontWeight.Bold)
