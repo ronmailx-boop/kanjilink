@@ -35,7 +35,13 @@ test purchase OK.
      (shipped stripped), so Play's symbols warning stays; ignore it.
      In Play 11.12.2026 (Ron approved): 41 **rolled out on Internal testing** via the API (release notes
      `store/release-notes-41.md`), verified with `play_check.py`. Tester link: https://play.google.com/apps/internaltest/4700108984090628208
-     [ ] Ron: update from Play, check Portuguese and Settings > Language, then promote 41 to Production in Play Console.
+     [x] Ron checked 41 on the phone: Portuguese works; large-font layout issues in es/fr/pt -> fixed in 0.2.1.
+   - [x] 0.2.1 (versionCode 49, PR #19, 11.12.2026): `FitText` (custom Layout + TextMeasurer, shrinks to 60% so words never
+     break; centered) for stat labels and answer-button labels; answer buttons equal height, 24dp corners; pt lock_toggle
+     wording; large-font screenshot tests (`lang-*-home-large-font.png`, fontScale 1.5). In Play 11.12.2026 (Ron approved):
+     49 **rolled out on Internal testing** (notes `store/release-notes-49.md`), verified: internal = 49 completed,
+     production = 3 unchanged.
+     [ ] Ron: update from Play, check large font in es/fr/pt, then promote 49 to Production in Play Console.
 4. Later features: stroke order (KanjiVG), example words (JMdict).
 
 **How releases work:** push to `main` → GitHub Actions "Android build" builds a signed AAB (`kanjilink-release-aab`
