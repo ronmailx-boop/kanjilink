@@ -24,6 +24,8 @@ import java.io.File
  * Raw app screens for the localized promo videos (video/promo-916-<lang>), same sizes as StoreAssetsTest
  * (1080x1920, 360x640 dp at xxhdpi), in the app's own language: build/screenshots/video-<lang>-*.png.
  * tools/make_video_screens.py turns them into the videos' screen1/2/4.png.
+ * es and pt use a 10% larger screen (same 9:16 ratio, scaled back to 840x1495): their two-line kanji meaning
+ * would otherwise push the answer buttons off the bottom of the home screen.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -69,7 +71,7 @@ class VideoScreensTest {
     }
 
     @Test @Config(qualifiers = "en-w360dp-h640dp-xxhdpi") fun en() = shoot("en")
-    @Test @Config(qualifiers = "es-w360dp-h640dp-xxhdpi") fun es() = shoot("es")
-    @Test @Config(qualifiers = "pt-rBR-w360dp-h640dp-xxhdpi") fun pt() = shoot("pt")
+    @Test @Config(qualifiers = "es-w396dp-h704dp-xxhdpi") fun es() = shoot("es")
+    @Test @Config(qualifiers = "pt-rBR-w396dp-h704dp-xxhdpi") fun pt() = shoot("pt")
     @Test @Config(qualifiers = "fr-w360dp-h640dp-xxhdpi") fun fr() = shoot("fr")
 }
