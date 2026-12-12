@@ -1,6 +1,11 @@
 # Kanjilink: Project State
 
 ## Current Focus
+**Stopped at (12.12.2026, evening):** 0.3.1 (71) **sent to Production review** in Vplus Browser (promoted from Internal
+testing, 100% rollout, release notes 5/5 languages, replaces 0.2.2 (54); Ron confirmed on the phone). 0.2.2 was approved and
+published on 11.12. Managed publishing is off, so 0.3.1 goes live automatically when Google approves (usually up to 7 days).
+Next: check the review result (Publishing overview / `play_check.py`), then marketing for the new features.
+
 **Stopped at (12.12.2026, later):** 0.3.1 merged (PR #28) and versionCode 71 uploaded to **Internal testing as a draft**
 (replaced the 0.3.0 (69) draft), then **rolled out to internal testers** on Ron's request (status completed, verified).
 clearer Listen, from a pronunciation check (below).
