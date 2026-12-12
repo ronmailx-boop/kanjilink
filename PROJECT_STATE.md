@@ -3,9 +3,9 @@
 ## Current Focus
 **Stopped at (12.12.2026, night):** 0.3.1 (71) **approved and live in Production**. New English "what's new" video (9:16,
 51 s: example words, Listen with the Japanese voice, tap one word, every level free to try), project `video/promo-031/`,
-**public on YouTube**: https://www.youtube.com/watch?v=metPCklKF4g (Ron approved). Not yet added to the playlist
-PLc3dU03OCBh8 or set as the Play en-US store video (still T57MpnJ5s4Q).
-Next: ask Ron about the playlist / store video; ES/PT/FR versions of the new video; marketing for 0.3.1.
+**public on YouTube**: https://www.youtube.com/watch?v=metPCklKF4g (Ron approved), added to the playlist PLc3dU03OCBh8.
+The Play en-US store video stays T57MpnJ5s4Q (Ron: no need to change).
+Next: ES/PT/FR versions of the new video (if Ron wants); marketing for 0.3.1.
 
 **Stopped at (12.12.2026, evening):** 0.3.1 (71) **sent to Production review** in Vplus Browser (promoted from Internal
 testing, 100% rollout, release notes 5/5 languages, replaces 0.2.2 (54); Ron confirmed on the phone). 0.2.2 was approved and

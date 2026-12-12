@@ -74,4 +74,4 @@ How to build (from the repo root):
   and clear, even offline. Or tap one word to hear just that. Tap "I know it", and it comes back later. Tap "Again", and
   you'll see it soon. Over two thousand kanji, from JLPT N5 to N1, and now you can try every level for free. No account.
   No ads. Kanjilink. Free on Google Play.
-- YouTube: https://www.youtube.com/watch?v=metPCklKF4g (public, 12.12.2026, Ron approved; not in the playlist or on the store page yet)
+- YouTube: https://www.youtube.com/watch?v=metPCklKF4g (public, 12.12.2026, Ron approved; in playlist PLc3dU03OCBh8; not the store video, by Ron's choice)
