@@ -2,7 +2,7 @@
 
 ## Current Focus
 **Stopped at (12.12.2026, later):** 0.3.1 merged (PR #28) and versionCode 71 uploaded to **Internal testing as a draft**
-(replaced the 0.3.0 (69) draft; verified with `play_check.py`). Ron rolls it out himself in Play Console.
+(replaced the 0.3.0 (69) draft), then **rolled out to internal testers** on Ron's request (status completed, verified).
 clearer Listen, from a pronunciation check (below).
 - [x] Speech rate 0.85; 150 ms silence before speaking (Google TTS test: first consonant clipped, ka heard as ga);
   450 ms pause between readings (`Speaker.speakAll`); tap one reading on the card to hear only it. Test `listenParts`.
@@ -11,7 +11,7 @@ clearer Listen, from a pronunciation check (below).
   Whisper turbo. Open JTalk 158/200 after a second pass; Google Cloud TTS ja-JP-Standard-A 151/200 (words 84/98,
   readings 67/102; 602 chars, within the free tier). No wrong kana found: misses are homophones (湖畔 -> ごはん) and
   single morae said alone (ミ -> "2"), plus the clipped first consonant fixed above.
-Next: Ron rolls out 71 to internal testers and listens on his phone; 0.2.2 (54) Production review still pending; then
+Next: Ron installs 71 from the internal test and listens on his phone; 0.2.2 (54) Production review still pending; then
 0.3.1 to Production (Ron, in Play Console).
 
 **0.3.0 (12.12.2026):** merged (PR #27): free taste of every level (all N5 + first 10 of N4-N1), up to 3 JMdict example
