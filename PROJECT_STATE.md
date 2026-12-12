@@ -1,6 +1,17 @@
 # Kanjilink: Project State
 
 ## Current Focus
+**Stopped at (12.12.2026):** 0.3.0 coded on branch `claude/bold-hypatia-k6llk3` (not merged, not in Play), from the
+competitor-review analysis (`marketing/reports/2026-12-12-competitor-reviews.md`) and the conversion check
+(`marketing/reports/2026-12-12-kanjilink-conversion.md`: 76 installs, 0 Pro sales, ~55% uninstalls). Ron approved the plan:
+- [x] Free taste: all N5 + the first 10 kanji of N4-N1 (`Study.FREE_TASTE`); free users may start at any level.
+- [x] Example words: up to 3 common JMdict words per kanji (1,946 of 2,211), on the card, the expanded notification and
+  the wide widget; es/fr glosses only when JMdict's list is short (else English). Builder + "Kanji data" workflow take JMdict.
+- [x] Listen: Android TTS (Japanese, offline), "Install a Japanese voice" link when missing (`ui/Speaker.kt`).
+- [x] JMdict attribution (About screen, ATTRIBUTION.md, terms). Release notes draft `store/release-notes-0.3.0.md`.
+- [x] Compiles locally. [ ] Unit tests (Robolectric) in CI: Maven Central rate-limited the local download.
+Next: Ron approves merge -> PR (CI tests) -> squash merge -> CI AAB -> after Ron's yes, Internal testing draft.
+
 **Stopped at (11.12.2026, end of day):** ES/PT/FR promo videos done and merged (PR #25): public on YouTube
 (ES 4PfIOhCuHRI, PT SiT_a8TEf6Q, FR zw3EgU3m8ow), playlist PLc3dU03OCBh8 (EN+ES+PT+FR), and set as the store video on
 Play es-419, es-ES, pt-BR, fr-FR (verified). Nothing open from this task.
