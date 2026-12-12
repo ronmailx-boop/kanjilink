@@ -1,16 +1,21 @@
 # Kanjilink: Project State
 
 ## Current Focus
-**Stopped at (12.12.2026):** 0.3.0 coded on branch `claude/bold-hypatia-k6llk3` (not merged, not in Play), from the
-competitor-review analysis (`marketing/reports/2026-12-12-competitor-reviews.md`) and the conversion check
-(`marketing/reports/2026-12-12-kanjilink-conversion.md`: 76 installs, 0 Pro sales, ~55% uninstalls). Ron approved the plan:
-- [x] Free taste: all N5 + the first 10 kanji of N4-N1 (`Study.FREE_TASTE`); free users may start at any level.
-- [x] Example words: up to 3 common JMdict words per kanji (1,946 of 2,211), on the card, the expanded notification and
-  the wide widget; es/fr glosses only when JMdict's list is short (else English). Builder + "Kanji data" workflow take JMdict.
-- [x] Listen: Android TTS (Japanese, offline), "Install a Japanese voice" link when missing (`ui/Speaker.kt`).
-- [x] JMdict attribution (About screen, ATTRIBUTION.md, terms). Release notes draft `store/release-notes-0.3.0.md`.
-- [x] Compiles locally. [ ] Unit tests (Robolectric) in CI: Maven Central rate-limited the local download.
-Next: Ron approves merge -> PR (CI tests) -> squash merge -> CI AAB -> after Ron's yes, Internal testing draft.
+**Stopped at (12.12.2026, later):** 0.3.1 coded on branch `claude/bold-hypatia-k6llk3` (PR open, not merged):
+clearer Listen, from a pronunciation check (below).
+- [x] Speech rate 0.85; 150 ms silence before speaking (Google TTS test: first consonant clipped, ka heard as ga);
+  450 ms pause between readings (`Speaker.speakAll`); tap one reading on the card to hear only it. Test `listenParts`.
+- [x] Release notes `store/release-notes-0.3.1.md` (cover 0.3.0 too: 0.3.0 never reached users). versionName 0.3.1.
+- Pronunciation check (free, scratchpad only): 200 items (102 readings, 98 example words) spoken by TTS, transcribed by
+  Whisper turbo. Open JTalk 158/200 after a second pass; Google Cloud TTS ja-JP-Standard-A 151/200 (words 84/98,
+  readings 67/102; 602 chars, within the free tier). No wrong kana found: misses are homophones (湖畔 -> ごはん) and
+  single morae said alone (ミ -> "2"), plus the clipped first consonant fixed above.
+Next: CI green -> Ron approves merge -> squash merge -> CI AAB -> after Ron's yes, upload 0.3.1 to Internal testing as
+a draft (replaces the 0.3.0 (69) draft). Ron rolls out himself; 0.2.2 (54) Production review still pending.
+
+**0.3.0 (12.12.2026):** merged (PR #27): free taste of every level (all N5 + first 10 of N4-N1), up to 3 JMdict example
+words per kanji (card, notification, wide widget), Listen with Android TTS, JMdict attribution. versionCode 69 uploaded
+to Internal testing as a **draft** (Ron declined rolling it out by API). Reports: `marketing/reports/2026-12-12-*`.
 
 **Stopped at (11.12.2026, end of day):** ES/PT/FR promo videos done and merged (PR #25): public on YouTube
 (ES 4PfIOhCuHRI, PT SiT_a8TEf6Q, FR zw3EgU3m8ow), playlist PLc3dU03OCBh8 (EN+ES+PT+FR), and set as the store video on

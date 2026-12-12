@@ -32,14 +32,28 @@ class Speaker(context: Context) : TextToSpeech.OnInitListener {
         val engine = tts
         state = if (status == TextToSpeech.SUCCESS && engine != null) {
             val result = engine.setLanguage(Locale.JAPANESE)
+            engine.setSpeechRate(RATE)
             if (result >= TextToSpeech.LANG_AVAILABLE) State.Ready else State.NoVoice
         } else {
             State.NoVoice
         }
     }
 
-    fun speak(text: String) {
-        if (state == State.Ready) tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "kanjilink")
+    fun speak(text: String) = speakAll(listOf(text))
+
+    /**
+     * Reads [parts] one after another with a short pause between them, so each reading stands on its own.
+     * A moment of silence goes first: some phones and Bluetooth headsets clip the first sound otherwise,
+     * which turns a ka into a ga.
+     */
+    fun speakAll(parts: List<String>) {
+        val engine = tts ?: return
+        if (state != State.Ready || parts.isEmpty()) return
+        engine.playSilentUtterance(LEAD_MS, TextToSpeech.QUEUE_FLUSH, "lead")
+        parts.forEachIndexed { i, part ->
+            if (i > 0) engine.playSilentUtterance(GAP_MS, TextToSpeech.QUEUE_ADD, "gap$i")
+            engine.speak(part, TextToSpeech.QUEUE_ADD, null, "part$i")
+        }
     }
 
     /** Opens the phone's screen for downloading text-to-speech voices. */
@@ -56,6 +70,15 @@ class Speaker(context: Context) : TextToSpeech.OnInitListener {
     }
 
     companion object {
+        /** A little slower than normal speech, for learners. */
+        const val RATE = 0.85f
+        const val LEAD_MS = 150L
+        const val GAP_MS = 450L
+
+        /** The readings the Listen button reads: up to two on and two kun, each once. */
+        fun listenParts(on: List<String>, kun: List<String>): List<String> =
+            (on.take(2) + kun.take(2)).map(::spoken).filter { it.isNotEmpty() }.distinct()
+
         /** Kana to read aloud: okurigana brackets and affix dashes removed (まな(ぶ) -> まなぶ). */
         fun spoken(reading: String): String = reading.filter { it != '-' && it != '(' && it != ')' && it != '.' }
     }
