@@ -162,7 +162,10 @@ def add_examples(out, jm_path):
         for _, word, reading, english, other in sorted(cands[e["k"]], key=lambda x: x[0]):
             if reading in readings or any(word == p["w"] for p in picked):
                 continue
-            ex = {"w": word, "r": reading, "rr": romaji(reading), "m": short_gloss(english)}
+            meaning = short_gloss(english)
+            if not meaning:
+                continue  # every English gloss was an interjection or a note (只今: "Here I am!")
+            ex = {"w": word, "r": reading, "rr": romaji(reading), "m": meaning}
             for lang, gl in other.items():
                 # JMdict's Spanish and French glosses are not split by sense: a long list mixes
                 # senses (就職: "intronisation; trouver un emploi"), so use only short, clear ones.
