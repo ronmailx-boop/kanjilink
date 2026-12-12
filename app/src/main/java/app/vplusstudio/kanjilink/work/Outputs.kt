@@ -65,7 +65,8 @@ object Outputs {
             .setContentText(k.readingLine)
             .setStyle(
                 NotificationCompat.BigTextStyle().bigText(
-                    "${k.readingLine}\nJLPT N${k.level} · " + context.resources.getQuantityString(R.plurals.strokes, k.strokes, k.strokes),
+                    "${k.readingLine}\nJLPT N${k.level} · " + context.resources.getQuantityString(R.plurals.strokes, k.strokes, k.strokes) +
+                        k.examples.joinToString("") { "\n${it.word} ${it.reading} · ${it.localMeaning}" },
                 ),
             )
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)

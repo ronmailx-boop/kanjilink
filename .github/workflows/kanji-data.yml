@@ -1,4 +1,4 @@
-# Rebuilds app/src/main/assets/kanji.json from the newest KANJIDIC2 (EDRDG licence: keep the data current)
+# Rebuilds app/src/main/assets/kanji.json from the newest KANJIDIC2 and JMdict (EDRDG licence: keep the data current)
 # and commits it to the branch when it changed. Runs when the data builder changes, or by hand.
 name: Kanji data
 on:
@@ -27,8 +27,15 @@ jobs:
           test -s /tmp/kanjidic2.xml.gz
           gunzip -f /tmp/kanjidic2.xml.gz
           curl -fsSL -o /tmp/kanji-data.json https://raw.githubusercontent.com/davidluzgouveia/kanji-data/master/kanji.json
+          # JMdict (all languages) for the example words.
+          for u in https://www.edrdg.org/pub/Nihongo/JMdict.gz \
+                   http://ftp.edrdg.org/pub/Nihongo/JMdict.gz; do
+            curl -fsSL --connect-timeout 30 --retry 2 -o /tmp/JMdict.gz "$u" && break
+          done
+          test -s /tmp/JMdict.gz
+          gunzip -f /tmp/JMdict.gz
       - name: Build kanji.json
-        run: python3 tools/build_kanji_data.py /tmp/kanjidic2.xml /tmp/kanji-data.json app/src/main/assets/kanji.json | tee -a "$GITHUB_STEP_SUMMARY"
+        run: python3 tools/build_kanji_data.py /tmp/kanjidic2.xml /tmp/kanji-data.json app/src/main/assets/kanji.json /tmp/JMdict | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit if changed
         run: |
           if git diff --quiet -- app/src/main/assets/kanji.json; then

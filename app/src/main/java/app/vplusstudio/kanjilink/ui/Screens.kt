@@ -2,6 +2,7 @@ package app.vplusstudio.kanjilink.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -216,6 +217,76 @@ fun KanjiCard(k: Kanji, reveal: Boolean = true) {
                 Spacer(Modifier.height(12.dp))
                 ReadingRow("On", k.on, k.onRomaji)
                 ReadingRow("Kun", k.kun, k.kunRomaji)
+                ListenRow(k)
+                Examples(k)
+            }
+        }
+    }
+}
+
+/** Speaker button for the readings, or a way to get a Japanese voice. Hidden where no speaker is provided. */
+@Composable
+private fun ListenRow(k: Kanji) {
+    val speaker = LocalSpeaker.current ?: return
+    val context = androidx.compose.ui.platform.LocalContext.current
+    when (speaker.state) {
+        Speaker.State.Ready -> {
+            val text = (k.on.take(2) + k.kun.take(2)).map(Speaker::spoken).distinct().joinToString("、")
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                OutlinedButton(onClick = { speaker.speak(text) }, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Icon(painterResource(R.drawable.ic_volume), contentDescription = null, modifier = Modifier.size(20.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.cd_listen))
+                }
+            }
+        }
+        Speaker.State.NoVoice -> TextButton(onClick = { speaker.installVoice(context) }) {
+            Text(stringResource(R.string.install_voice), textAlign = TextAlign.Center)
+        }
+        Speaker.State.Loading -> Unit
+    }
+}
+
+/** Up to three common words with the kanji; tapping one reads it aloud when a Japanese voice exists. */
+@Composable
+private fun Examples(k: Kanji) {
+    if (k.examples.isEmpty()) return
+    val speaker = LocalSpeaker.current?.takeIf { it.state == Speaker.State.Ready }
+    Spacer(Modifier.height(12.dp))
+    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+    Spacer(Modifier.height(12.dp))
+    Text(
+        stringResource(R.string.examples).uppercase(),
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        style = MaterialTheme.typography.labelMedium,
+        fontWeight = FontWeight.Bold,
+        modifier = Modifier.fillMaxWidth(),
+    )
+    k.examples.forEach { ex ->
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(12.dp))
+                .then(if (speaker != null) Modifier.clickable { speaker.speak(ex.reading) } else Modifier)
+                .heightIn(min = 48.dp)
+                .padding(vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(
+                    "${ex.word}  ${ex.reading} ${ex.romaji}",
+                    style = JaStyle.merge(MaterialTheme.typography.bodyLarge),
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(ex.localMeaning, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            if (speaker != null) {
+                Icon(
+                    painterResource(R.drawable.ic_volume),
+                    contentDescription = stringResource(R.string.cd_listen),
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(start = 8.dp).size(20.dp),
+                )
             }
         }
     }
@@ -349,7 +420,7 @@ fun Onboarding(isPro: Boolean = false, onUpgrade: () -> Unit = {}, onStart: (lev
         Panel {
             Text(stringResource(R.string.start_at), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(8.dp))
-            ChipRow(listOf(5, 4, 3, 2, 1), level.intValue, { "N$it" }, locked = { !isPro && it != 5 }, onLocked = onUpgrade) {
+            ChipRow(listOf(5, 4, 3, 2, 1), level.intValue, { "N$it" }) {
                 level.intValue = it
             }
             Text(
@@ -731,7 +802,7 @@ fun Settings(
         }
         Section(stringResource(R.string.sec_study)) {
             Label(stringResource(R.string.path_starts))
-            ChipRow(listOf(5, 4, 3, 2, 1), s.startLevel, { "N$it" }, locked = { !s.isPro && it != 5 }, onLocked = onUpgrade) {
+            ChipRow(listOf(5, 4, 3, 2, 1), s.startLevel, { "N$it" }) {
                 onChange(s.copy(startLevel = it))
             }
             Label(stringResource(R.string.new_per_day))
@@ -840,6 +911,12 @@ fun About(dataVersion: String, appVersion: String, onBack: () -> Unit) {
         Panel {
             Text(stringResource(R.string.kanjidic_notice, dataVersion))
             LinkButton("KANJIDIC Project") { uri.openUri("https://www.edrdg.org/wiki/index.php/KANJIDIC_Project") }
+            LinkButton("EDRDG licence") { uri.openUri("https://www.edrdg.org/edrdg/licence.html") }
+        }
+        Spacer(Modifier.height(16.dp))
+        Panel {
+            Text(stringResource(R.string.jmdict_notice))
+            LinkButton("JMdict Project") { uri.openUri("https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project") }
             LinkButton("EDRDG licence") { uri.openUri("https://www.edrdg.org/edrdg/licence.html") }
         }
         Spacer(Modifier.height(16.dp))

@@ -4,6 +4,18 @@ import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
 
+/** A common word that uses the kanji, from JMdict (EDRDG, CC BY-SA 4.0). */
+data class Example(
+    val word: String,
+    val reading: String,
+    val romaji: String,
+    val meaning: String,
+    /** The meaning in other languages where JMdict has a short, clear one, by language code. */
+    val translatedMeanings: Map<String, String> = emptyMap(),
+) {
+    val localMeaning: String get() = translatedMeanings[java.util.Locale.getDefault().language] ?: meaning
+}
+
 /** One kanji from KANJIDIC2 (EDRDG, CC BY-SA 4.0). */
 data class Kanji(
     val char: String,
@@ -16,6 +28,8 @@ data class Kanji(
     val meanings: List<String>,
     /** Meanings in other languages from KANJIDIC2, by language code ("es", "fr", "pt"). */
     val translatedMeanings: Map<String, List<String>> = emptyMap(),
+    /** Up to three common words with this kanji. */
+    val examples: List<Example> = emptyList(),
 ) {
     /** Meanings in the phone's language when KANJIDIC2 has them, otherwise English. */
     val localMeanings: List<String>
@@ -66,6 +80,20 @@ object KanjiRepository {
                     translatedMeanings = MEANING_LANGS.mapNotNull { lang ->
                         o.optJSONArray("m_$lang")?.strings()?.takeIf { it.isNotEmpty() }?.let { lang to it }
                     }.toMap(),
+                    examples = o.optJSONArray("ex")?.let { ex ->
+                        List(ex.length()) { i ->
+                            val e = ex.getJSONObject(i)
+                            Example(
+                                word = e.getString("w"),
+                                reading = e.getString("r"),
+                                romaji = e.getString("rr"),
+                                meaning = e.getString("m"),
+                                translatedMeanings = MEANING_LANGS.mapNotNull { lang ->
+                                    e.optString("m_$lang").takeIf { it.isNotEmpty() }?.let { lang to it }
+                                }.toMap(),
+                            )
+                        }
+                    }.orEmpty(),
                 )
             }
             cache = list

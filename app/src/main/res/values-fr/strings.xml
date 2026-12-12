@@ -17,7 +17,7 @@
     <string name="onboarding_body">Un nouveau kanji apparaît sur l\'écran de verrouillage, dans un widget et dans une notification discrète. Touchez « Je le sais » et il revient dans un jour, puis dans quelques jours, puis dans quelques semaines. Touchez « Encore » et il revient dans 10 minutes.</string>
     <string name="start_at">Commencer à</string>
     <string name="onboarding_hint_pro">N5 est le plus facile. Vous hésitez ? Commencez à N5.</string>
-    <string name="onboarding_hint_free">N5 (79 kanji) est gratuit. N4 à N1 sont inclus dans Kanjilink Pro.</string>
+    <string name="onboarding_hint_free">Le N5 est entièrement gratuit, ainsi que les 10 premiers kanji du N4 au N1. Vous hésitez ? Commencez au N5.</string>
     <string name="new_per_day">Nouveaux kanji par jour</string>
     <string name="start_learning">Commencer</string>
     <string name="no_account">Pas de compte. Votre progression reste sur ce téléphone.</string>
@@ -26,14 +26,14 @@
     <string name="lock_title">Kanji sur l\'écran de verrouillage</string>
     <string name="lock_desc">Remplace le fond d\'écran de verrouillage par le kanji du moment.</string>
     <string name="widget_tip">Astuce : appui long sur l\'écran d\'accueil → Widgets → Kanjilink pour ajouter le widget.</string>
-    <string name="upgrade_done">Vous avez vu les 79 kanji du N5 !</string>
+    <string name="upgrade_done">Vous avez vu tous vos kanji gratuits !</string>
     <string name="upgrade_more">Prêt pour aller au-delà du N5 ?</string>
-    <string name="upgrade_body">Kanjilink Pro débloque N4, N3, N2 et N1 : 2 132 kanji de plus. Un seul paiement, sans abonnement.</string>
+    <string name="upgrade_body">Kanjilink Pro débloque tous les kanji du N4, N3, N2 et N1 : 2 211 au total. Un seul paiement, sans abonnement.</string>
     <string name="see_pro">Voir Kanjilink Pro</string>
     <string name="pro_unlocked_title">Pro est débloqué. Merci !</string>
     <string name="pro_title">Apprenez tous les kanji du JLPT</string>
     <string name="benefit_1">Les 2 211 kanji : JLPT N4, N3, N2 et N1, en plus du N5 gratuit</string>
-    <string name="benefit_2">Commencez à n\'importe quel niveau, sur l\'écran de verrouillage, le widget et les notifications</string>
+    <string name="benefit_2">Tout votre niveau, pas seulement un aperçu : sur l\'écran de verrouillage, le widget et les notifications</string>
     <string name="benefit_3">Un seul paiement. Sans abonnement, sans publicité, sans compte</string>
     <string name="benefit_4">Votre progression reste sur votre téléphone</string>
     <string name="unlock_pro">Débloquer Pro</string>
@@ -125,4 +125,8 @@
         <item>Papier</item>
         <item>Indigo</item>
     </string-array>
+    <string name="examples">Exemples</string>
+    <string name="cd_listen">Écouter</string>
+    <string name="install_voice">Installez une voix japonaise pour écouter les lectures</string>
+    <string name="jmdict_notice">Les mots d\'exemple proviennent du fichier de dictionnaire JMdict, propriété de l\'Electronic Dictionary Research and Development Group, utilisé conformément à la licence du groupe (Creative Commons Attribution-ShareAlike 4.0).</string>
 </resources>

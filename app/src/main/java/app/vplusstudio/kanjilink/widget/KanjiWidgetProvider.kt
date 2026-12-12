@@ -68,6 +68,11 @@ class KanjiWidgetProvider : AppWidgetProvider() {
                 setTextViewText(R.id.widget_level, if (wide) "JLPT N${k.level}" else "N${k.level}")
                 setTextViewText(R.id.widget_meaning, if (wide) k.meaningLine else k.localMeanings.first())
                 setTextViewText(R.id.widget_reading, if (wide) k.readingLine else shortReading(k))
+                if (wide) {
+                    val ex = k.examples.firstOrNull()
+                    setTextViewText(R.id.widget_example, ex?.let { "${it.word} ${it.reading} · ${it.localMeaning}" }.orEmpty())
+                    setViewVisibility(R.id.widget_example, if (ex != null) android.view.View.VISIBLE else android.view.View.GONE)
+                }
                 setOnClickPendingIntent(R.id.widget_root, open)
             }
         }

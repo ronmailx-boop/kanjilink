@@ -62,15 +62,20 @@ object Study {
     /** learned/total are for the level being studied now (for example N5: 12/79). */
     data class Stats(val level: Int, val learned: Int, val total: Int, val due: Int, val newToday: Int, val streak: Int)
 
-    /** Free: JLPT N5 (79 kanji). Pro: the whole path from the chosen start level to N1. */
+    /** Free: all of JLPT N5 (79 kanji) plus the first [FREE_TASTE] kanji of N4, N3, N2 and N1, so learners
+     *  past N5 can try their own level. Pro: every kanji from the chosen start level to N1. */
     const val FREE_LEVEL = 5
+    const val FREE_TASTE = 10
 
     fun studyPath(context: Context, prefs: Prefs = Prefs(context)): List<Kanji> {
-        val path = KanjiRepository.path(context, if (prefs.isPro) prefs.startLevel else FREE_LEVEL)
-        return if (prefs.isPro) path else path.filter { it.level == FREE_LEVEL }
+        val path = KanjiRepository.path(context, prefs.startLevel)
+        if (prefs.isPro) return path
+        val taste = KanjiRepository.all(context).groupBy { it.level }.values
+            .flatMap { level -> level.take(FREE_TASTE) }.map { it.char }.toSet()
+        return path.filter { it.level == FREE_LEVEL || it.char in taste }
     }
 
-    /** True when a free user has met every N5 kanji: time to offer Pro. */
+    /** True when a free user has met every free kanji on their path: time to offer Pro. */
     @Synchronized
     fun freeLevelComplete(context: Context): Boolean {
         val prefs = Prefs(context)
