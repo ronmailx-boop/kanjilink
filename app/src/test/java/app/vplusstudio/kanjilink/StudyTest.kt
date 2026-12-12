@@ -106,12 +106,21 @@ class StudyTest {
     }
 
     @Test
-    fun freeUsersStudyN5OnlyProGetsEverything() {
+    fun freeUsersGetN5PlusATasteOfEveryLevelProGetsEverything() {
         val p = Prefs(ctx)
         p.isPro = false
-        p.startLevel = 3 // ignored when not Pro
-        assertEquals(79, Study.studyPath(ctx).size)
-        assertTrue(Study.studyPath(ctx).all { it.level == 5 })
+        p.startLevel = 5
+        val free = Study.studyPath(ctx)
+        assertEquals(79 + 4 * Study.FREE_TASTE, free.size)
+        assertEquals(79, free.count { it.level == 5 })
+        for (level in 1..4) assertEquals(Study.FREE_TASTE, free.count { it.level == level })
+        // The taste is the first (most frequent) kanji of each level, in study order.
+        val n4 = KanjiRepository.all(ctx).filter { it.level == 4 }
+        assertEquals(n4.take(Study.FREE_TASTE), free.filter { it.level == 4 })
+        // A free user may start at a higher level: the taste of that level and the harder ones.
+        p.startLevel = 3
+        assertEquals(3 * Study.FREE_TASTE, Study.studyPath(ctx).size)
+        assertTrue(Study.studyPath(ctx).all { it.level <= 3 })
         p.isPro = true
         p.startLevel = 5
         assertEquals(2211, Study.studyPath(ctx).size)
@@ -122,14 +131,40 @@ class StudyTest {
     }
 
     @Test
-    fun freeLevelCompleteAfterAllN5() {
+    fun freeLevelCompleteAfterAllFreeKanji() {
         val p = Prefs(ctx).apply { isPro = false; newPerDay = 200 }
         assertTrue(!Study.freeLevelComplete(ctx))
         repeat(79) { Study.advance(ctx) }
+        assertTrue(!Study.freeLevelComplete(ctx)) // the N4-N1 taste is still ahead
+        repeat(4 * Study.FREE_TASTE) { Study.advance(ctx) }
         assertTrue(Study.freeLevelComplete(ctx))
         p.isPro = true
         assertTrue(!Study.freeLevelComplete(ctx))
         p.isPro = false
+    }
+
+    @Test
+    fun exampleWordsAreCommonAndUseTheKanji() {
+        val all = KanjiRepository.all(ctx)
+        val gaku = KanjiRepository.byChar(ctx, "学")!!
+        assertTrue(gaku.examples.any { it.word == "学校" && it.reading == "がっこう" && it.meaning == "school" })
+        // Every N5 kanji has examples, each containing the kanji, at most three, no repeated reading.
+        for (k in all.filter { it.level == 5 }) assertTrue(k.char, k.examples.isNotEmpty())
+        for (k in all) {
+            assertTrue(k.examples.size <= 3)
+            assertEquals(k.examples.size, k.examples.map { it.reading }.toSet().size)
+            for (e in k.examples) {
+                assertTrue(e.word, k.char in e.word)
+                assertTrue(e.word, e.reading.isNotEmpty() && e.romaji.isNotEmpty() && e.meaning.isNotEmpty())
+            }
+        }
+        assertTrue(all.count { it.examples.isNotEmpty() } > 1900)
+    }
+
+    @Test
+    fun spokenReadingDropsMarkers() {
+        assertEquals("まなぶ", app.vplusstudio.kanjilink.ui.Speaker.spoken("まな(ぶ)"))
+        assertEquals("じん", app.vplusstudio.kanjilink.ui.Speaker.spoken("-じん"))
     }
 
     @Test

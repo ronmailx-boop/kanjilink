@@ -18,7 +18,7 @@
     <string name="onboarding_body">A new kanji appears on your lock screen, in a widget and in a gentle notification. Tap “I know it” and it comes back in a day, then in a few days, then weeks. Tap “Again” and it comes back in 10 minutes.</string>
     <string name="start_at">Start at</string>
     <string name="onboarding_hint_pro">N5 is the easiest. Not sure? Start at N5.</string>
-    <string name="onboarding_hint_free">N5 (79 kanji) is free. N4 to N1 come with Kanjilink Pro.</string>
+    <string name="onboarding_hint_free">N5 is free in full, plus the first 10 kanji of N4 to N1. Not sure? Start at N5.</string>
     <string name="new_per_day">New kanji per day</string>
     <string name="start_learning">Start learning</string>
     <string name="no_account">No account. Your progress stays on this phone.</string>
@@ -27,14 +27,14 @@
     <string name="lock_title">Kanji on lock screen</string>
     <string name="lock_desc">Replaces your lock-screen wallpaper with the current kanji.</string>
     <string name="widget_tip">Tip: long-press your home screen → Widgets → Kanjilink to add the widget.</string>
-    <string name="upgrade_done">You have met all 79 N5 kanji!</string>
+    <string name="upgrade_done">You have met all your free kanji!</string>
     <string name="upgrade_more">Ready for more than N5?</string>
-    <string name="upgrade_body">Kanjilink Pro unlocks N4, N3, N2 and N1: 2,132 more kanji. One payment, no subscription.</string>
+    <string name="upgrade_body">Kanjilink Pro unlocks every kanji of N4, N3, N2 and N1: 2,211 in all. One payment, no subscription.</string>
     <string name="see_pro">See Kanjilink Pro</string>
     <string name="pro_unlocked_title">Pro is unlocked. Thank you!</string>
     <string name="pro_title">Learn every JLPT kanji</string>
     <string name="benefit_1">All 2,211 kanji: JLPT N4, N3, N2 and N1, on top of the free N5</string>
-    <string name="benefit_2">Start at any level, on the lock screen, widget and notifications</string>
+    <string name="benefit_2">Your whole level, not just a taste: on the lock screen, widget and notifications</string>
     <string name="benefit_3">One payment. No subscription, no ads, no account</string>
     <string name="benefit_4">Your progress stays on your phone</string>
     <string name="unlock_pro">Unlock Pro</string>
@@ -119,4 +119,8 @@
         <item>Paper</item>
         <item>Indigo</item>
     </string-array>
+    <string name="examples">Examples</string>
+    <string name="cd_listen">Listen</string>
+    <string name="install_voice">Install a Japanese voice to hear the readings</string>
+    <string name="jmdict_notice">Example words come from the JMdict dictionary file, the property of the Electronic Dictionary Research and Development Group, used in conformance with the Group\'s licence (Creative Commons Attribution-ShareAlike 4.0).</string>
 </resources>

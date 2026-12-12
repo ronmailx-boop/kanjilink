@@ -17,7 +17,7 @@
     <string name="onboarding_body">Un kanji nuevo aparece en tu pantalla de bloqueo, en un widget y en una notificación suave. Toca “Ya lo sé” y vuelve en un día, luego en unos días y después en semanas. Toca “Otra vez” y vuelve en 10 minutos.</string>
     <string name="start_at">Empezar en</string>
     <string name="onboarding_hint_pro">N5 es el más fácil. ¿No estás seguro? Empieza en N5.</string>
-    <string name="onboarding_hint_free">N5 (79 kanji) es gratis. De N4 a N1 vienen con Kanjilink Pro.</string>
+    <string name="onboarding_hint_free">N5 es gratis completo, y también los primeros 10 kanji de N4 a N1. ¿No estás seguro? Empieza en N5.</string>
     <string name="new_per_day">Kanji nuevos al día</string>
     <string name="start_learning">Empezar a aprender</string>
     <string name="no_account">Sin cuenta. Tu progreso se queda en este teléfono.</string>
@@ -26,14 +26,14 @@
     <string name="lock_title">Kanji en la pantalla de bloqueo</string>
     <string name="lock_desc">Cambia el fondo de tu pantalla de bloqueo por el kanji actual.</string>
     <string name="widget_tip">Consejo: mantén pulsada la pantalla de inicio → Widgets → Kanjilink para añadir el widget.</string>
-    <string name="upgrade_done">¡Ya viste los 79 kanji de N5!</string>
+    <string name="upgrade_done">¡Ya viste todos tus kanji gratis!</string>
     <string name="upgrade_more">¿Listo para más que N5?</string>
-    <string name="upgrade_body">Kanjilink Pro desbloquea N4, N3, N2 y N1: 2132 kanji más. Un solo pago, sin suscripción.</string>
+    <string name="upgrade_body">Kanjilink Pro desbloquea todos los kanji de N4, N3, N2 y N1: 2211 en total. Un solo pago, sin suscripción.</string>
     <string name="see_pro">Ver Kanjilink Pro</string>
     <string name="pro_unlocked_title">Pro está desbloqueado. ¡Gracias!</string>
     <string name="pro_title">Aprende todos los kanji del JLPT</string>
     <string name="benefit_1">Los 2211 kanji: JLPT N4, N3, N2 y N1, además del N5 gratis</string>
-    <string name="benefit_2">Empieza en cualquier nivel, en la pantalla de bloqueo, el widget y las notificaciones</string>
+    <string name="benefit_2">Tu nivel completo, no solo una muestra: en la pantalla de bloqueo, el widget y las notificaciones</string>
     <string name="benefit_3">Un solo pago. Sin suscripción, sin anuncios y sin cuenta</string>
     <string name="benefit_4">Tu progreso se queda en tu teléfono</string>
     <string name="unlock_pro">Desbloquear Pro</string>
@@ -125,4 +125,8 @@
         <item>Papel</item>
         <item>Índigo</item>
     </string-array>
+    <string name="examples">Ejemplos</string>
+    <string name="cd_listen">Escuchar</string>
+    <string name="install_voice">Instala una voz japonesa para escuchar las lecturas</string>
+    <string name="jmdict_notice">Las palabras de ejemplo provienen del archivo de diccionario JMdict, propiedad del Electronic Dictionary Research and Development Group, y se usan conforme a la licencia del grupo (Creative Commons Attribution-ShareAlike 4.0).</string>
 </resources>
