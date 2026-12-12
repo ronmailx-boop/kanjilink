@@ -58,3 +58,20 @@ How to build (from the repo root):
   les quelques heures. Vous voyez son sens et ses deux lectures, avec le romaji, pour partir de zéro. Touchez « Je le
   sais », et il revient demain. Touchez « Encore », et vous le revoyez dans dix minutes. Plus de deux mille kanji, du
   JLPT N5 au N1. Pas de compte. Pas de pub. Juste apprendre, à chaque regard. Kanjilink. Gratuit sur Google Play.
+
+# What's new in 0.3.1 (EN, 9:16, 12.12.2026)
+
+- Project: `promo-031/` (1080x1920, 51 s). Screens: `lock`, `widget`, `home` from the CI `screenshots` artifact
+  (run #71); `listen` and `examples` cropped from Ron's phone (0.3.1, dark theme), since CI screens have no TTS button.
+- Voice: Laurel (`hGVeHdJEcfHv6D6RUSiY`), eleven_v4, flow "Kanjilink 0.3.1 what's new EN 9:16" (`q844c4nYQrLpgDtHQU01`),
+  take 1 `yZLARuTMBdWjfIBpZjgv` (42.9 s; take 2 said "Kanji-dink"). Music: the same 30 s koto loop (`PhBYkcSUUATPC4EydB0b`).
+- Japanese demo audio: Google Cloud TTS `ja-JP-Standard-A`, rate 0.85, like the app (Listen on 日: ニチ ジツ ひ び with
+  450 ms gaps, then まいにち). The voice track is cut at 24.88 s (+4.0 s for Listen) and 27.40 s (+1.8 s for まいにち).
+- Render: `cd promo-031 && npx --yes hyperframes@0.9.26 render -q delivery -o ../out/promo-031-raw.mp4`, then loudnorm.
+- Script: You look at your phone all day. What if every glance taught you a kanji? Meet Kanjilink. One Japanese kanji on
+  your lock screen, in a widget, and in a gentle notification every few hours, with its meaning and readings in romaji.
+  And now there's more. Real example words, like mainichi: every day. Tap Listen, and hear the readings in Japanese, slow
+  and clear, even offline. Or tap one word to hear just that. Tap "I know it", and it comes back later. Tap "Again", and
+  you'll see it soon. Over two thousand kanji, from JLPT N5 to N1, and now you can try every level for free. No account.
+  No ads. Kanjilink. Free on Google Play.
+- YouTube: not uploaded yet (waiting for Ron's approval).
