@@ -231,9 +231,9 @@ private fun ListenRow(k: Kanji) {
     val context = androidx.compose.ui.platform.LocalContext.current
     when (speaker.state) {
         Speaker.State.Ready -> {
-            val text = (k.on.take(2) + k.kun.take(2)).map(Speaker::spoken).distinct().joinToString("、")
+            val parts = Speaker.listenParts(k.on, k.kun)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                OutlinedButton(onClick = { speaker.speak(text) }, modifier = Modifier.heightIn(min = 48.dp)) {
+                OutlinedButton(onClick = { speaker.speakAll(parts) }, modifier = Modifier.heightIn(min = 48.dp)) {
                     Icon(painterResource(R.drawable.ic_volume), contentDescription = null, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.cd_listen))
@@ -296,6 +296,9 @@ private fun Examples(k: Kanji) {
 @Composable
 private fun ReadingRow(label: String, kana: List<String>, romaji: List<String>) {
     if (kana.isEmpty()) return
+    // Tapping one reading says just that reading, when a Japanese voice exists.
+    val speaker = LocalSpeaker.current?.takeIf { it.state == Speaker.State.Ready }
+    val listen = stringResource(R.string.cd_listen)
     Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
         Text(
             label.uppercase(),
@@ -304,13 +307,22 @@ private fun ReadingRow(label: String, kana: List<String>, romaji: List<String>) 
             fontWeight = FontWeight.Bold,
             modifier = Modifier.width(48.dp).padding(top = 4.dp),
         )
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             kana.take(4).forEachIndexed { i, r ->
                 // Non-breaking space keeps the kana and its romaji on one line.
                 Text(
                     "$r ${romaji[i]}",
                     style = JaStyle.merge(MaterialTheme.typography.bodyLarge),
+                    color = if (speaker != null) MaterialTheme.colorScheme.primary else Color.Unspecified,
                     softWrap = false,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .then(
+                            if (speaker != null) {
+                                Modifier.clickable(onClickLabel = listen) { speaker.speak(Speaker.spoken(r)) }
+                            } else Modifier,
+                        )
+                        .padding(horizontal = 4.dp, vertical = 2.dp),
                 )
             }
         }

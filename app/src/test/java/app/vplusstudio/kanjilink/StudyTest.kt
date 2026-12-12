@@ -168,6 +168,14 @@ class StudyTest {
     }
 
     @Test
+    fun listenReadsEachReadingSeparatelyOnce() {
+        val parts = app.vplusstudio.kanjilink.ui.Speaker.listenParts(
+            listOf("ガク", "-ガク", "コウ"), listOf("まな(ぶ)", "まな.ぶ"),
+        )
+        assertEquals(listOf("ガク", "まなぶ"), parts)
+    }
+
+    @Test
     fun readingLineSkipsRepeatedForms() {
         assertEquals("スイ sui · みず mizu", KanjiRepository.byChar(ctx, "水")!!.readingLine)
     }
