@@ -3,6 +3,7 @@ package app.vplusstudio.kanjilink.billing
 import android.app.Activity
 import android.content.Context
 import android.util.Log
+import app.vplusstudio.kanjilink.R
 import app.vplusstudio.kanjilink.data.Prefs
 import com.android.billingclient.api.AcknowledgePurchaseParams
 import com.android.billingclient.api.BillingClient
@@ -118,7 +119,7 @@ class Billing(
             BillingClient.BillingResponseCode.OK -> handlePurchases(purchases.orEmpty(), fromQuery = false)
             BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED -> refreshPurchases()
             BillingClient.BillingResponseCode.USER_CANCELED -> Unit
-            else -> update(state.copy(message = "The purchase did not go through. Please try again."))
+            else -> update(state.copy(message = appContext.getString(R.string.purchase_failed)))
         }
     }
 
@@ -137,8 +138,8 @@ class Billing(
         prefs.playPro = bought
         val isPro = bought || prefs.reviewUnlock
         val message = when {
-            owned && !fromQuery -> "Thank you! Kanjilink Pro is unlocked."
-            pending && !owned -> "Your payment is pending. Pro unlocks when it completes."
+            owned && !fromQuery -> appContext.getString(R.string.pro_thanks)
+            pending && !owned -> appContext.getString(R.string.payment_pending)
             else -> null
         }
         update(state.copy(isPro = isPro, message = message ?: state.message))
@@ -151,7 +152,7 @@ class Billing(
             .joinToString("") { "%02x".format(it) }
         if (digest != REVIEW_CODE_SHA256) return false
         prefs.reviewUnlock = true
-        update(state.copy(isPro = true, message = "Review access: Kanjilink Pro is unlocked."))
+        update(state.copy(isPro = true, message = appContext.getString(R.string.review_access)))
         return true
     }
 

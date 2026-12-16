@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Heebo"; font-weight: 400; src: url(assets/fonts/heebo-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Heebo"; font-weight: 800; src: url(assets/fonts/heebo-latin-800-normal.woff2) format("woff2"); }
+      @font-face { font-family: "NotoJP"; font-weight: 700; src: url(assets/fonts/noto_sans_jp_bold.otf) format("opentype"); }
+      :root {
+        --paper: #f7f3ea; --surface: #fffcf5; --ink: #1c1b19; --muted: #5e5850;
+        --red: #c8402f; --red-light: #e86a56; --night: #111216; --night-2: #1b1c21; --line: #e3dacb;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+      #root { width: 100%; height: 100%; position: relative; font-family: "Heebo", sans-serif; color: var(--ink); background: var(--paper); }
+      .scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+      .jp { font-family: "NotoJP", sans-serif; font-weight: 700; }
+      .dark { background: var(--night); color: #f4f1ea; }
+      .paper { background: var(--paper); }
+      .head { margin-top: 150px; padding: 0 80px; font-size: 76px; font-weight: 800; line-height: 1.08; letter-spacing: -1px; }
+      .head em { font-style: normal; color: var(--red); }
+      .dark .head em { color: var(--red-light); }
+      .sub { margin-top: 22px; font-size: 40px; color: var(--muted); padding: 0 90px; line-height: 1.3; }
+      .dark .sub { color: #b9b3a8; }
+      .phone { position: absolute; left: 50%; top: 430px; width: 600px; margin-left: -300px; border-radius: 44px; overflow: hidden;
+               box-shadow: 0 30px 80px rgba(28, 27, 25, .22), 0 0 0 10px #1c1b19; }
+      .phone img { display: block; width: 100%; }
+      .dark .phone { box-shadow: 0 30px 90px rgba(0,0,0,.6), 0 0 0 10px #2a2b31; }
+
+      /* S1 hook */
+      #s1 .line1 { position: absolute; top: 330px; left: 80px; right: 80px; font-size: 92px; font-weight: 800; line-height: 1.05; }
+      #s1 .line2 { position: absolute; top: 1180px; left: 80px; right: 80px; font-size: 72px; font-weight: 800; line-height: 1.1; }
+      #s1 .line2 em { font-style: normal; color: var(--red-light); }
+      #s1 .glyph { position: absolute; top: 560px; left: 0; right: 0; font-size: 460px; line-height: 1; color: #f4f1ea; }
+      #s1 .glyph-meaning { position: absolute; top: 1060px; left: 0; right: 0; font-size: 44px; color: #b9b3a8; }
+
+      /* S2 logo */
+      #s2 { justify-content: center; gap: 46px; }
+      #s2 img { width: 300px; height: 300px; border-radius: 68px; box-shadow: 0 24px 60px rgba(200,64,47,.35); }
+      #s2 .name { font-size: 128px; font-weight: 800; letter-spacing: -2px; }
+      #s2 .tag { font-size: 44px; color: var(--muted); margin-top: -20px; }
+
+      /* S5 notification */
+      #s5 .shade { position: absolute; left: 70px; right: 70px; top: 520px; height: 900px; border-radius: 48px; background: linear-gradient(160deg, #2a2b31, #111216); }
+      #s5 .clock { position: absolute; top: 590px; left: 0; right: 0; font-size: 150px; font-weight: 400; color: #f4f1ea; }
+      .notif { position: absolute; left: 110px; right: 110px; top: 850px; background: var(--surface); border-radius: 36px; padding: 34px 38px 30px; text-align: left;
+               box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+      .notif .app { display: flex; align-items: center; gap: 14px; font-size: 30px; color: var(--muted); }
+      .notif .app img { width: 40px; height: 40px; border-radius: 10px; }
+      .notif .body { display: flex; align-items: center; gap: 32px; margin-top: 18px; }
+      .notif .k { font-size: 150px; line-height: 1; }
+      .notif .t1 { font-size: 46px; font-weight: 800; }
+      .notif .t2 { font-size: 34px; color: var(--muted); margin-top: 6px; }
+      .notif .acts { display: flex; gap: 60px; margin-top: 22px; font-size: 34px; font-weight: 800; color: var(--red); }
+
+      /* S7 answers */
+      #s7 .card { position: absolute; top: 470px; left: 130px; right: 130px; background: var(--surface); border-radius: 44px; padding: 60px 40px 50px;
+                  box-shadow: 0 24px 60px rgba(28,27,25,.14); border: 2px solid var(--line); }
+      #s7 .card .k { font-size: 300px; line-height: 1; }
+      #s7 .card .m { font-size: 46px; font-weight: 800; margin-top: 24px; }
+      #s7 .btns { position: absolute; top: 1060px; left: 130px; right: 130px; display: flex; gap: 30px; }
+      .btn { flex: 1; border-radius: 60px; padding: 30px 0 24px; font-size: 42px; font-weight: 800; }
+      .btn small { display: block; font-size: 30px; font-weight: 400; margin-top: 4px; opacity: .85; }
+      .btn.again { background: var(--surface); color: var(--red); border: 3px solid var(--red); }
+      .btn.know { background: var(--red); color: #fff; }
+      #s7 .tap { position: absolute; width: 110px; height: 110px; border-radius: 50%; background: rgba(28,27,25,.25); top: 1080px; opacity: 0; }
+
+      /* S8 levels */
+      #s8 .count { margin-top: 330px; font-size: 230px; font-weight: 800; color: var(--red); letter-spacing: -6px; line-height: 1; }
+      #s8 .label { font-size: 60px; font-weight: 800; margin-top: 10px; }
+      #s8 .levels { display: flex; gap: 22px; margin-top: 90px; }
+      #s8 .lv { width: 160px; height: 160px; border-radius: 34px; background: var(--surface); border: 3px solid var(--line); display: flex; flex-direction: column;
+                align-items: center; justify-content: center; font-size: 56px; font-weight: 800; }
+      #s8 .lv span { font-size: 26px; font-weight: 400; color: var(--muted); }
+      #s8 .lv.free { background: var(--red); color: #fff; border-color: var(--red); }
+      #s8 .lv.free span { color: #fde3dd; }
+      #s8 .wall { margin-top: 90px; font-size: 140px; line-height: 1.25; letter-spacing: 18px; color: var(--ink); opacity: .9; }
+      #s8 .note { margin-top: 40px; font-size: 34px; color: var(--muted); }
+
+      /* S9 privacy */
+      #s9 { justify-content: center; gap: 50px; }
+      #s9 .row { display: flex; align-items: center; gap: 34px; font-size: 96px; font-weight: 800; }
+      #s9 .x { width: 110px; height: 110px; border-radius: 50%; background: var(--red); color: #fff; font-size: 70px; line-height: 110px; text-align: center; }
+      #s9 .sub2 { font-size: 46px; color: var(--muted); margin-top: 20px; }
+
+      /* S10 end */
+      #s10 .glyph { margin-top: 250px; font-size: 300px; line-height: 1; color: #f4f1ea; }
+      #s10 .slogan { margin-top: 40px; font-size: 70px; font-weight: 800; line-height: 1.1; padding: 0 90px; }
+      #s10 .brand { display: flex; align-items: center; gap: 30px; margin-top: 110px; }
+      #s10 .brand img { width: 150px; height: 150px; border-radius: 34px; }
+      #s10 .brand .name { font-size: 96px; font-weight: 800; letter-spacing: -2px; }
+      #s10 .play { margin-top: 60px; background: var(--red); color: #fff; border-radius: 70px; padding: 30px 70px 26px; font-size: 52px; font-weight: 800; }
+      #s10 .fine { margin-top: 34px; font-size: 32px; color: #b9b3a8; }
+
+      /* new in 0.3.1 */
+      #sNew { justify-content: center; gap: 30px; }
+      #sNew .badge { background: var(--red-light); color: #fff; border-radius: 60px; padding: 18px 54px 14px; font-size: 64px; font-weight: 800; letter-spacing: 4px; }
+      #sNew .big { font-size: 110px; font-weight: 800; line-height: 1.05; padding: 0 80px; }
+      #sNew .list { font-size: 50px; color: #b9b3a8; line-height: 1.6; margin-top: 20px; }
+      .hl { position: absolute; border: 8px solid var(--red-light); border-radius: 28px; opacity: 0; }
+      .wave { position: absolute; display: flex; gap: 26px; justify-content: center; left: 0; right: 0; }
+      .kana { font-size: 120px; color: #f4f1ea; opacity: 0; min-width: 160px; }
+      .tapdot { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; background: rgba(255,255,255,.45); opacity: 0; }
+      .bubble { position: absolute; background: var(--red-light); color: #fff; border-radius: 40px; padding: 18px 40px 12px; font-size: 64px; opacity: 0; }
+      #sLv .levels { display: flex; gap: 22px; margin-top: 90px; }
+      #sLv .lv { width: 160px; height: 170px; border-radius: 34px; background: var(--red); color: #fff; display: flex; flex-direction: column;
+                 align-items: center; justify-content: center; font-size: 56px; font-weight: 800; }
+      #sLv .lv span { font-size: 26px; font-weight: 400; color: #fde3dd; }
+      #sLv .count { margin-top: 330px; font-size: 230px; font-weight: 800; color: var(--red); letter-spacing: -6px; line-height: 1; }
+      #sLv .label { font-size: 60px; font-weight: 800; margin-top: 10px; }
+      #sLv .free { margin-top: 70px; font-size: 64px; font-weight: 800; }
+      #sLv .free em { font-style: normal; color: var(--red); }
+      #sLv .note { margin-top: 20px; font-size: 36px; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="51" data-width="1080" data-height="1920">
+      <audio id="vo" src="assets/soundtrack.mp3" data-start="0" data-duration="51" data-track-index="5"></audio>
+
+      <div id="s1" class="scene dark clip" data-start="0" data-duration="5.15" data-track-index="0">
+        <div class="line1">You look at your phone all day.</div>
+        <div class="glyph jp">学</div>
+        <div class="glyph-meaning">study, learning</div>
+        <div class="line2">What if every glance taught you <em>a kanji?</em></div>
+      </div>
+
+      <div id="s2" class="scene paper clip" data-start="5.15" data-duration="1.5" data-track-index="0">
+        <img src="assets/img/icon.png" alt="" />
+        <div class="name">Kanjilink</div>
+        <div class="tag">Kanji on your lock screen</div>
+      </div>
+
+      <div id="s3" class="scene dark clip" data-start="6.65" data-duration="2.25" data-track-index="0">
+        <div class="head">On your <em>lock screen</em></div>
+        <div class="phone"><img src="assets/img/lock.png" alt="" /></div>
+      </div>
+
+      <div id="s4" class="scene paper clip" data-start="8.9" data-duration="0.95" data-track-index="0">
+        <div class="head">In a home-screen <em>widget</em></div>
+        <div class="phone" style="width:900px;margin-left:-450px;top:620px;border-radius:60px"><img src="assets/img/widget.png" alt="" /></div>
+      </div>
+
+      <div id="s5" class="scene paper clip" data-start="9.85" data-duration="2.75" data-track-index="0">
+        <div class="head">A gentle <em>notification</em><br />every few hours</div>
+        <div class="shade"></div>
+        <div class="clock">14:00</div>
+        <div class="notif">
+          <div class="app"><img src="assets/img/icon.png" alt="" />Kanjilink · now</div>
+          <div class="body">
+            <div class="k jp">水</div>
+            <div>
+              <div class="t1">water</div>
+              <div class="t2"><span class="jp" style="font-weight:700">スイ</span> sui · <span class="jp" style="font-weight:700">みず</span> mizu</div>
+            </div>
+          </div>
+          <div class="acts"><span>AGAIN</span><span>I KNOW IT</span></div>
+        </div>
+      </div>
+
+      <div id="s6" class="scene paper clip" data-start="12.6" data-duration="2.35" data-track-index="0">
+        <div class="head">Meaning + readings,<br /><em>with romaji</em></div>
+        <div class="phone" style="top:520px"><img src="assets/img/home.png" alt="" /></div>
+      </div>
+
+      <div id="sNew" class="scene dark clip" data-start="14.95" data-duration="1.45" data-track-index="0">
+        <div class="badge">NEW</div>
+        <div class="big">And now<br />there&#39;s more</div>
+      </div>
+
+      <div id="sEx" class="scene dark clip" data-start="16.4" data-duration="3.35" data-track-index="0">
+        <div class="head">Real <em>example words</em></div>
+        <div class="sub">Up to 3 common words per kanji</div>
+        <div class="phone" style="top:520px;width:760px;margin-left:-380px"><img src="assets/img/examples.png" alt="" /></div>
+        <div class="hl" id="hlEx" style="left:180px;top:596px;width:720px;height:266px"></div>
+      </div>
+
+      <div id="sLi" class="scene dark clip" data-start="19.75" data-duration="9.13" data-track-index="0">
+        <div class="head">Tap <em>Listen</em></div>
+        <div class="sub" id="liSub">Slow and clear · works offline</div>
+        <div class="phone" style="top:470px"><img src="assets/img/listen.png" alt="" /></div>
+        <div class="tapdot" id="tapLi" style="left:642px;top:1519px"></div>
+        <div class="wave" style="top:1640px">
+          <div class="kana jp" id="k1">ニチ</div><div class="kana jp" id="k2">ジツ</div><div class="kana jp" id="k3">ひ</div><div class="kana jp" id="k4">び</div>
+        </div>
+      </div>
+
+      <div id="sOne" class="scene dark clip" data-start="28.88" data-duration="4.32" data-track-index="0">
+        <div class="head">Tap a word to hear <em>just that</em></div>
+        <div class="phone" style="top:470px;width:760px;margin-left:-380px"><img src="assets/img/examples.png" alt="" /></div>
+        <div class="tapdot" id="tapOne" style="left:805px;top:695px"></div>
+        <div class="bubble jp" id="bOne" style="left:330px;top:1600px">まいにち · mainichi</div>
+      </div>
+
+      <div id="s7" class="scene paper clip" data-start="33.2" data-duration="4.4" data-track-index="0">
+        <div class="head">Spaced repetition</div>
+        <div class="card">
+          <div class="k jp">国</div>
+          <div class="m">country</div>
+        </div>
+        <div class="btns">
+          <div class="btn again" id="bAgain">Again<small>in 10 min</small></div>
+          <div class="btn know" id="bKnow">I know it<small>later</small></div>
+        </div>
+        <div class="tap" id="tap"></div>
+      </div>
+
+      <div id="sLv" class="scene paper clip" data-start="37.6" data-duration="6.8" data-track-index="0">
+        <div class="count" id="count">0</div>
+        <div class="label">kanji, JLPT N5 → N1</div>
+        <div class="levels">
+          <div class="lv">N5<span>all free</span></div>
+          <div class="lv">N4<span>try free</span></div>
+          <div class="lv">N3<span>try free</span></div>
+          <div class="lv">N2<span>try free</span></div>
+          <div class="lv">N1<span>try free</span></div>
+        </div>
+        <div class="free">Try <em>every level</em> for free</div>
+        <div class="note">All of N5 + 10 kanji of each level</div>
+      </div>
+
+      <div id="s9" class="scene paper clip" data-start="44.4" data-duration="1.95" data-track-index="0">
+        <div class="row" id="r1"><div class="x">✕</div>No account</div>
+        <div class="row" id="r2"><div class="x">✕</div>No ads</div>
+        <div class="sub2" id="r3">Your progress stays on your phone</div>
+      </div>
+
+      <div id="s10" class="scene dark clip" data-start="46.35" data-duration="4.65" data-track-index="0">
+        <div class="glyph jp">字</div>
+        <div class="slogan">Learn, listen,<br />every time you look.</div>
+        <div class="brand"><img src="assets/img/icon.png" alt="" /><div class="name">Kanjilink</div></div>
+        <div class="play">Free on Google Play</div>
+        <div class="fine">Every level free to try · Pro unlocks all 2,211</div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const pop = { opacity: 0, y: 60 };
+      const popTo = (d) => ({ opacity: 1, y: 0, duration: d || 0.5, ease: "power3.out" });
+      const tapAt = (sel, t) => tl.fromTo(sel, { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 1.7, duration: 0.6 }, t);
+
+      tl.set("#s1 .line1", { opacity: 1 }, 0);
+      tl.fromTo("#s1 .glyph", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.6)" }, 2.4);
+      tl.fromTo("#s1 .glyph-meaning", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.9);
+      tl.fromTo("#s1 .line2", pop, popTo(0.5), 2.5);
+      tl.to("#s1 .line1", { opacity: 0.35, duration: 0.5 }, 2.4);
+
+      tl.fromTo("#s2 img", { opacity: 0, scale: 0.6, rotate: -8 }, { opacity: 1, scale: 1, rotate: 0, duration: 0.5, ease: "back.out(1.8)" }, 5.2);
+      tl.fromTo("#s2 .name", pop, popTo(0.4), 5.35);
+      tl.fromTo("#s2 .tag", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 5.65);
+
+      tl.fromTo("#s3 .head", pop, popTo(0.45), 6.7);
+      tl.fromTo("#s3 .phone", { opacity: 0, y: 200 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 6.75);
+      tl.to("#s3 .phone", { scale: 1.04, duration: 1.8, ease: "none" }, 7.3);
+
+      tl.fromTo("#s4 .head", pop, popTo(0.35), 8.92);
+      tl.fromTo("#s4 .phone", { opacity: 0, x: 300 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 8.92);
+
+      tl.fromTo("#s5 .head", pop, popTo(0.45), 9.9);
+      tl.fromTo("#s5 .shade, #s5 .clock", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 9.9);
+      tl.fromTo("#s5 .notif", { opacity: 0, y: -260 }, { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.4)" }, 10.4);
+
+      tl.fromTo("#s6 .head", pop, popTo(0.45), 12.65);
+      tl.fromTo("#s6 .phone", { opacity: 0, y: 220 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 12.7);
+
+      tl.fromTo("#sNew .badge", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 15.0);
+      tl.fromTo("#sNew .big", pop, popTo(0.45), 15.15);
+
+      tl.fromTo("#sEx .head", pop, popTo(0.4), 16.45);
+      tl.fromTo("#sEx .sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 16.9);
+      tl.fromTo("#sEx .phone", { opacity: 0, y: 220 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 16.5);
+      tl.fromTo("#hlEx", { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1, duration: 0.4 }, 17.85);
+
+      tl.fromTo("#sLi .head", pop, popTo(0.4), 19.8);
+      tl.fromTo("#sLi .phone", { opacity: 0, y: 220 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 19.85);
+      tl.fromTo("#liSub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 21.8);
+      tapAt("#tapLi", 20.0);
+      tapAt("#tapLi", 24.95);
+      [["#k1", 25.3], ["#k2", 26.27], ["#k3", 27.27], ["#k4", 28.04]].forEach(([k, t]) => {
+        tl.fromTo(k, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, t);
+        tl.to(k, { color: "#e86a56", duration: 0.15, yoyo: true, repeat: 1 }, t);
+      });
+
+      tl.fromTo("#sOne .head", pop, popTo(0.4), 28.92);
+      tl.fromTo("#sOne .phone", { opacity: 0, y: 220 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 28.95);
+      tapAt("#tapOne", 31.35);
+      tl.fromTo("#bOne", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 31.55);
+
+      tl.fromTo("#s7 .head", pop, popTo(0.4), 33.25);
+      tl.fromTo("#s7 .card", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 33.3);
+      tl.fromTo("#s7 .btns", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4 }, 33.4);
+      tl.set("#tap", { left: 700 }, 33.4);
+      tl.fromTo("#tap", { opacity: 0.8, scale: 0.3 }, { opacity: 0, scale: 1.6, duration: 0.6 }, 33.75);
+      tl.to("#bKnow", { scale: 1.12, duration: 0.18, yoyo: true, repeat: 1 }, 33.75);
+      tl.to("#bAgain", { opacity: 0.35, duration: 0.3 }, 33.85);
+      tl.to("#bAgain", { opacity: 1, duration: 0.3 }, 35.3);
+      tl.set("#tap", { left: 270 }, 35.4);
+      tl.fromTo("#tap", { opacity: 0.8, scale: 0.3 }, { opacity: 0, scale: 1.6, duration: 0.6 }, 35.65);
+      tl.to("#bAgain", { scale: 1.12, duration: 0.18, yoyo: true, repeat: 1 }, 35.65);
+      tl.to("#bKnow", { opacity: 0.35, duration: 0.3 }, 35.75);
+
+      const counter = { v: 0 };
+      tl.fromTo("#sLv .count", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4 }, 37.65);
+      tl.to(counter, { v: 2211, duration: 1.8, ease: "power2.out",
+        onUpdate: () => { document.getElementById("count").textContent = Math.round(counter.v).toLocaleString("en-US"); } }, 37.75);
+      tl.fromTo("#sLv .label", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 38.3);
+      tl.fromTo("#sLv .lv", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.2, ease: "power3.out" }, 41.7);
+      tl.fromTo("#sLv .free", pop, popTo(0.45), 42.6);
+      tl.fromTo("#sLv .note", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 43.0);
+
+      tl.fromTo("#r1", { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 44.45);
+      tl.fromTo("#r2", { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 45.3);
+      tl.fromTo("#r3", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 45.5);
+
+      tl.fromTo("#s10 .glyph", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 46.4);
+      tl.fromTo("#s10 .slogan", pop, popTo(0.5), 46.5);
+      tl.fromTo("#s10 .brand", pop, popTo(0.5), 46.9);
+      tl.fromTo("#s10 .play", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, 47.6);
+      tl.fromTo("#s10 .fine", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 48.2);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

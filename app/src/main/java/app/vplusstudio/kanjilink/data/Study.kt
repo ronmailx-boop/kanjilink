@@ -1,6 +1,7 @@
 package app.vplusstudio.kanjilink.data
 
 import android.content.Context
+import app.vplusstudio.kanjilink.R
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -61,15 +62,20 @@ object Study {
     /** learned/total are for the level being studied now (for example N5: 12/79). */
     data class Stats(val level: Int, val learned: Int, val total: Int, val due: Int, val newToday: Int, val streak: Int)
 
-    /** Free: JLPT N5 (79 kanji). Pro: the whole path from the chosen start level to N1. */
+    /** Free: all of JLPT N5 (79 kanji) plus the first [FREE_TASTE] kanji of N4, N3, N2 and N1, so learners
+     *  past N5 can try their own level. Pro: every kanji from the chosen start level to N1. */
     const val FREE_LEVEL = 5
+    const val FREE_TASTE = 10
 
     fun studyPath(context: Context, prefs: Prefs = Prefs(context)): List<Kanji> {
-        val path = KanjiRepository.path(context, if (prefs.isPro) prefs.startLevel else FREE_LEVEL)
-        return if (prefs.isPro) path else path.filter { it.level == FREE_LEVEL }
+        val path = KanjiRepository.path(context, prefs.startLevel)
+        if (prefs.isPro) return path
+        val taste = KanjiRepository.all(context).groupBy { it.level }.values
+            .flatMap { level -> level.take(FREE_TASTE) }.map { it.char }.toSet()
+        return path.filter { it.level == FREE_LEVEL || it.char in taste }
     }
 
-    /** True when a free user has met every N5 kanji: time to offer Pro. */
+    /** True when a free user has met every free kanji on their path: time to offer Pro. */
     @Synchronized
     fun freeLevelComplete(context: Context): Boolean {
         val prefs = Prefs(context)
@@ -145,17 +151,19 @@ object Study {
     @Synchronized
     fun preview(context: Context, char: String): Pair<String, String> {
         val old = cards(context)[char] ?: Card(0, 0.0, 2.5, 0, today())
-        return "10 min" to formatDays(nextInterval(old))
+        return context.getString(R.string.time_10_min) to formatDays(context, nextInterval(old))
     }
 
-    fun formatDays(days: Double): String {
+    /** "1 day", "3 days", "2 weeks", "4 months" or "over a year", in the phone's language. */
+    fun formatDays(context: Context, days: Double): String {
         val d = days.roundToLong().coerceAtLeast(1)
+        val res = context.resources
+        fun q(id: Int, n: Long) = n.toInt().let { res.getQuantityString(id, it, it) }
         return when {
-            d == 1L -> "1 day"
-            d < 14 -> "$d days"
-            d < 60 -> "${(d + 3) / 7} weeks"
-            d < 365 -> "${(d + 15) / 30} months"
-            else -> "over a year"
+            d < 14 -> q(R.plurals.days, d)
+            d < 60 -> q(R.plurals.weeks, (d + 3) / 7)
+            d < 365 -> q(R.plurals.months, (d + 15) / 30)
+            else -> context.getString(R.string.over_a_year)
         }
     }
 
@@ -180,7 +188,7 @@ object Study {
         if (known) app.vplusstudio.kanjilink.RatingPrompt.bump(context, "known")
         save(context, cards)
         touchStreak(context)
-        return if (known) formatDays(updated.intervalDays) else "10 min"
+        return if (known) formatDays(context, updated.intervalDays) else context.getString(R.string.time_10_min)
     }
 
     /** Due kanji for an in-app review session, oldest first. */

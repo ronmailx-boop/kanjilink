@@ -1,0 +1,10 @@
+{
+  "title": "Kanjilink 0.3.1: example words, listen, try every level free",
+  "description": "Learn a Japanese kanji every time you look at your phone.\n\nKanjilink puts one kanji on your lock screen, in a home-screen widget and in a gentle notification every few hours, with its meaning and on/kun readings in romaji.\n\nNew in 0.3.1:\n• Example words: up to 3 common words for each kanji, with reading and meaning\n• Listen: hear the readings and example words in Japanese with your phone's voice, slow and clear, works offline\n• Tap one reading or one word to hear just that\n• Try every level for free: all of JLPT N5 plus the first 10 kanji of N4, N3, N2 and N1\n\n• Spaced repetition: \"I know it\" brings it back later, \"Again\" in 10 minutes\n• 2,211 kanji from JLPT N5 to N1; Kanjilink Pro unlocks them all with one payment, no subscription\n• No account, no ads, your progress stays on your phone\n\nGet it on Google Play: https://play.google.com/store/apps/details?id=app.vplusstudio.kanjilink\nWebsite: https://kanjilink.vplusstudio.app\n\nKanji data: KANJIDIC2 and JMdict by EDRDG (CC BY-SA 4.0).",
+  "tags": ["kanji", "learn kanji", "japanese", "learn japanese", "JLPT", "JLPT N5", "kanji app", "kanji pronunciation", "example words", "lock screen", "widget", "Kanjilink", "android app"],
+  "categoryId": "27",
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en",
+  "privacyStatus": "unlisted",
+  "madeForKids": false
+}

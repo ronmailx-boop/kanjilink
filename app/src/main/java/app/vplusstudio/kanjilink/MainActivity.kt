@@ -1,6 +1,7 @@
 package app.vplusstudio.kanjilink
 
 import android.Manifest
+import android.content.Context
 import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
@@ -9,10 +10,12 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.lifecycleScope
+import app.vplusstudio.kanjilink.data.AppLanguage
 import app.vplusstudio.kanjilink.data.Kanji
 import app.vplusstudio.kanjilink.data.KanjiRepository
 import app.vplusstudio.kanjilink.data.Prefs
@@ -22,8 +25,10 @@ import app.vplusstudio.kanjilink.ui.Home
 import app.vplusstudio.kanjilink.ui.KanjilinkTheme
 import app.vplusstudio.kanjilink.ui.Onboarding
 import app.vplusstudio.kanjilink.ui.Review
+import app.vplusstudio.kanjilink.ui.LocalSpeaker
 import app.vplusstudio.kanjilink.ui.Settings
 import app.vplusstudio.kanjilink.ui.SettingsState
+import app.vplusstudio.kanjilink.ui.Speaker
 import app.vplusstudio.kanjilink.work.Outputs
 import app.vplusstudio.kanjilink.work.RotationWorker
 import kotlinx.coroutines.Dispatchers
@@ -42,13 +47,14 @@ class MainActivity : ComponentActivity() {
     private var revealed by mutableStateOf(false)
     private var homeRevealed by mutableStateOf(true)
     private var currentIsNew by mutableStateOf(true)
-    private var homePreview by mutableStateOf("10 min" to "1 day")
-    private var reviewPreview by mutableStateOf("10 min" to "1 day")
+    private var homePreview by mutableStateOf("" to "")
+    private var reviewPreview by mutableStateOf("" to "")
     private var settings by mutableStateOf<SettingsState?>(null)
     private var billingState by mutableStateOf(app.vplusstudio.kanjilink.billing.Billing.State(isPro = false))
     private var freeLevelDone by mutableStateOf(false)
     private var paywallReturn = Screen.Home
     private lateinit var billing: app.vplusstudio.kanjilink.billing.Billing
+    private lateinit var speaker: Speaker
 
     private val notificationPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -57,6 +63,14 @@ class MainActivity : ComponentActivity() {
                 loadSettings()
             }
         }
+
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(AppLanguage.wrap(newBase))
+
+    /** A language change restarts the activity; keep the screen the user was on. */
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(KEY_SCREEN, screen.name)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -67,81 +81,91 @@ class MainActivity : ComponentActivity() {
         billingState = billing.state
         billing.start()
         screen = if (prefs.onboarded) Screen.Home else Screen.Onboarding
+        savedInstanceState?.getString(KEY_SCREEN)
+            ?.let { name -> Screen.entries.firstOrNull { it.name == name } }
+            ?.takeIf { it == Screen.Settings || it == Screen.About }
+            ?.let { if (prefs.onboarded) screen = it }
         loadSettings()
         refresh()
 
+        speaker = Speaker(this)
         setContent {
             KanjilinkTheme {
-                BackHandler(enabled = screen != Screen.Home && screen != Screen.Onboarding) {
-                    screen = when (screen) {
-                        Screen.About -> Screen.Settings
-                        Screen.Paywall -> paywallReturn
-                        else -> Screen.Home
+                CompositionLocalProvider(LocalSpeaker provides speaker) {
+                    BackHandler(enabled = screen != Screen.Home && screen != Screen.Onboarding) {
+                        screen = when (screen) {
+                            Screen.About -> Screen.Settings
+                            Screen.Paywall -> paywallReturn
+                            else -> Screen.Home
+                        }
+                        refresh()
                     }
-                    refresh()
-                }
-                when (screen) {
-                    Screen.Onboarding -> Onboarding(
-                        isPro = billingState.isPro,
-                        onUpgrade = { openPaywall() },
-                    ) { level, perDay -> finishOnboarding(level, perDay) }
-                    Screen.Paywall -> app.vplusstudio.kanjilink.ui.Paywall(
-                        isPro = billingState.isPro,
-                        price = billingState.price,
-                        available = billingState.available,
-                        onBuy = { if (!billing.buy(this)) toast("Google Play is not ready. Please try again in a moment.") },
-                        onRestore = { billing.refreshPurchases(); toast("Checking your purchases…") },
-                        onBack = { screen = paywallReturn; refresh() },
-                        onReviewCode = { code -> billing.redeemReviewCode(code) },
-                    )
-                    Screen.Home -> current?.let { k ->
-                        Home(
-                            current = k,
-                            stats = stats,
-                            lockOn = settings?.lockOn == true,
-                            revealed = homeRevealed,
-                            isNew = currentIsNew,
-                            preview = homePreview,
-                            onReveal = { homeRevealed = true },
-                            onAnswer = { known -> answer(k, known, advance = true) },
-                            onReview = { startReview() },
-                            onSettings = { screen = Screen.Settings },
-                            onLockToggle = { on -> settings?.let { applySettings(it.copy(lockOn = on)) } },
+                    when (screen) {
+                        Screen.Onboarding -> Onboarding(
                             isPro = billingState.isPro,
-                            freeLevelDone = freeLevelDone,
                             onUpgrade = { openPaywall() },
+                        ) { level, perDay -> finishOnboarding(level, perDay) }
+                        Screen.Paywall -> app.vplusstudio.kanjilink.ui.Paywall(
+                            isPro = billingState.isPro,
+                            price = billingState.price,
+                            available = billingState.available,
+                            onBuy = { if (!billing.buy(this)) toast(getString(R.string.play_not_ready)) },
+                            onRestore = { billing.refreshPurchases(); toast(getString(R.string.checking_purchases)) },
+                            onBack = { screen = paywallReturn; refresh() },
+                            onReviewCode = { code -> billing.redeemReviewCode(code) },
                         )
-                    }
-                    Screen.Review -> Review(
-                        k = reviewQueue.firstOrNull(),
-                        revealed = revealed,
-                        remaining = reviewQueue.size,
-                        preview = reviewPreview,
-                        onReveal = { revealed = true },
-                        onAnswer = { known -> reviewQueue.firstOrNull()?.let { answer(it, known, advance = false) } },
-                        onBack = { screen = Screen.Home; refresh() },
-                        total = reviewTotal,
-                    )
-                    Screen.Settings -> settings?.let { s ->
-                        Settings(
-                            s = s,
-                            onChange = { applySettings(it) },
-                            onAbout = { screen = Screen.About },
+                        Screen.Home -> current?.let { k ->
+                            Home(
+                                current = k,
+                                stats = stats,
+                                lockOn = settings?.lockOn == true,
+                                revealed = homeRevealed,
+                                isNew = currentIsNew,
+                                preview = homePreview,
+                                onReveal = { homeRevealed = true },
+                                onAnswer = { known -> answer(k, known, advance = true) },
+                                onReview = { startReview() },
+                                onSettings = { screen = Screen.Settings },
+                                onLockToggle = { on -> settings?.let { applySettings(it.copy(lockOn = on)) } },
+                                isPro = billingState.isPro,
+                                freeLevelDone = freeLevelDone,
+                                onUpgrade = { openPaywall() },
+                            )
+                        }
+                        Screen.Review -> Review(
+                            k = reviewQueue.firstOrNull(),
+                            revealed = revealed,
+                            remaining = reviewQueue.size,
+                            preview = reviewPreview,
+                            onReveal = { revealed = true },
+                            onAnswer = { known -> reviewQueue.firstOrNull()?.let { answer(it, known, advance = false) } },
                             onBack = { screen = Screen.Home; refresh() },
-                            onUpgrade = { openPaywall() },
+                            total = reviewTotal,
+                        )
+                        Screen.Settings -> settings?.let { s ->
+                            Settings(
+                                s = s,
+                                onChange = { applySettings(it) },
+                                onAbout = { screen = Screen.About },
+                                language = AppLanguage.get(this),
+                                onLanguage = { AppLanguage.set(this, it) },
+                                onBack = { screen = Screen.Home; refresh() },
+                                onUpgrade = { openPaywall() },
+                            )
+                        }
+                        Screen.About -> About(
+                            dataVersion = KanjiRepository.dataVersion,
+                            appVersion = BuildConfigVersion.name(this),
+                            onBack = { screen = Screen.Settings },
                         )
                     }
-                    Screen.About -> About(
-                        dataVersion = KanjiRepository.dataVersion,
-                        appVersion = BuildConfigVersion.name(this),
-                        onBack = { screen = Screen.Settings },
-                    )
                 }
             }
         }
     }
 
     override fun onDestroy() {
+        speaker.shutdown()
         billing.end()
         super.onDestroy()
     }
@@ -160,7 +184,6 @@ class MainActivity : ComponentActivity() {
         st.message?.let { toast(it); billing.clearMessage() }
         if (proChanged) {
             prefs.currentKanji = null
-            if (!st.isPro) prefs.startLevel = Study.FREE_LEVEL
             loadSettings()
             lifecycleScope.launch(Dispatchers.IO) {
                 val k = Study.current(this@MainActivity)
@@ -219,7 +242,7 @@ class MainActivity : ComponentActivity() {
                 }
                 back
             }
-            Toast.makeText(this@MainActivity, "${k.char} · back in $back", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this@MainActivity, getString(R.string.back_in, k.char, back), Toast.LENGTH_SHORT).show()
             if (!advance) {
                 reviewQueue = reviewQueue.drop(1)
                 revealed = false
@@ -291,6 +314,10 @@ class MainActivity : ComponentActivity() {
                 refresh()
             }
         }
+    }
+
+    private companion object {
+        const val KEY_SCREEN = "screen"
     }
 }
 

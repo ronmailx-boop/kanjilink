@@ -12,6 +12,7 @@ import android.util.SizeF
 import android.widget.RemoteViews
 import app.vplusstudio.kanjilink.MainActivity
 import app.vplusstudio.kanjilink.R
+import app.vplusstudio.kanjilink.data.AppLanguage
 import app.vplusstudio.kanjilink.data.Kanji
 import app.vplusstudio.kanjilink.data.Study
 import app.vplusstudio.kanjilink.work.KanjiRenderer
@@ -34,7 +35,8 @@ class KanjiWidgetProvider : AppWidgetProvider() {
     companion object {
         private const val WIDE_MIN_DP = 220
 
-        fun update(context: Context, manager: AppWidgetManager, ids: IntArray) {
+        fun update(base: Context, manager: AppWidgetManager, ids: IntArray) {
+            val context = AppLanguage.wrap(base)
             val k = Study.current(context)
             for (id in ids) {
                 val views = if (Build.VERSION.SDK_INT >= 31) {
@@ -64,8 +66,13 @@ class KanjiWidgetProvider : AppWidgetProvider() {
                 setImageViewBitmap(R.id.widget_glyph, glyph)
                 setContentDescription(R.id.widget_glyph, k.char)
                 setTextViewText(R.id.widget_level, if (wide) "JLPT N${k.level}" else "N${k.level}")
-                setTextViewText(R.id.widget_meaning, if (wide) k.meaningLine else k.meanings.first())
+                setTextViewText(R.id.widget_meaning, if (wide) k.meaningLine else k.localMeanings.first())
                 setTextViewText(R.id.widget_reading, if (wide) k.readingLine else shortReading(k))
+                if (wide) {
+                    val ex = k.examples.firstOrNull()
+                    setTextViewText(R.id.widget_example, ex?.let { "${it.word} ${it.reading} · ${it.localMeaning}" }.orEmpty())
+                    setViewVisibility(R.id.widget_example, if (ex != null) android.view.View.VISIBLE else android.view.View.GONE)
+                }
                 setOnClickPendingIntent(R.id.widget_root, open)
             }
         }

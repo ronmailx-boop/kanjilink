@@ -11,7 +11,7 @@ Kanjilink הוא כלי עזר ללימוד קאנג'י יפני. רמות JLPT 
 Pro הוא רכישה חד-פעמית בתוך האפליקציה, הנמכרת על ידי Google Play. המחיר, המסים, התשלום וההחזרים כפופים ל[תנאי Google Play](https://play.google.com/about/play-terms/) ולמדיניות ההחזרים שלה. Pro משויך לחשבון Google שבו בוצעה הרכישה וניתן לשחזרו באותו חשבון.
 
 ## 3. תוכן ורישיונות
-משמעויות והגיות הקאנג'י לקוחות מ-KANJIDIC2, רכוש Electronic Dictionary Research and Development Group, ונעשה בהן שימוש לפי רישיון Creative Commons Attribution-ShareAlike 4.0. ייתכנו בנתוני המילון טעויות. גופנים: Noto Sans JP ו-Noto Serif JP (SIL Open Font License 1.1). פירוט מלא: באפליקציה, Settings ← Sources & licences.
+משמעויות והגיות הקאנג'י לקוחות מ-KANJIDIC2, והמילים לדוגמה מ-JMdict, שניהם רכוש Electronic Dictionary Research and Development Group, ונעשה בהן שימוש לפי רישיון Creative Commons Attribution-ShareAlike 4.0. ייתכנו בנתוני המילון טעויות. גופנים: Noto Sans JP ו-Noto Serif JP (SIL Open Font License 1.1). פירוט מלא: באפליקציה, Settings ← Sources & licences.
 
 ## 4. שימוש
 מותר להשתמש באפליקציה ללימוד אישי. אין לעקוף את מנגנון הרכישה או להפיץ את האפליקציה.
