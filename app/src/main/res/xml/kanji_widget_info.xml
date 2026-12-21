@@ -7,7 +7,7 @@
     android:minResizeWidth="110dp"
     android:minResizeHeight="60dp"
     android:resizeMode="horizontal|vertical"
-    android:updatePeriodMillis="0"
+    android:updatePeriodMillis="1800000"
     android:initialLayout="@layout/widget_kanji"
     android:previewLayout="@layout/widget_kanji"
     android:description="@string/widget_description"

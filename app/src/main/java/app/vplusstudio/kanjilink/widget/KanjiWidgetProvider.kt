@@ -16,13 +16,20 @@ import app.vplusstudio.kanjilink.data.AppLanguage
 import app.vplusstudio.kanjilink.data.Kanji
 import app.vplusstudio.kanjilink.data.Study
 import app.vplusstudio.kanjilink.work.KanjiRenderer
+import app.vplusstudio.kanjilink.work.Outputs
 
 /**
  * Home-screen widget. Small (2x2): level, kanji, meaning, reading. Wide (from about 4 cells):
  * kanji left, details right. Colours follow the phone's light/dark mode (values-night).
  */
 class KanjiWidgetProvider : AppWidgetProvider() {
-    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) = async { update(context, manager, ids) }
+    /** Called by the launcher every 30 minutes (updatePeriodMillis): also a fallback for the rotation
+     *  worker, which some phones (realme, OPPO, Xiaomi) stop in the background. */
+    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) = async {
+        val next = Study.rotateIfDue(context)
+        if (next != null) Outputs.refreshAll(context, next, notify = true) // updates every widget too
+        else update(context, manager, ids)
+    }
 
     override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, id: Int, options: Bundle) =
         async { update(context, manager, intArrayOf(id)) }

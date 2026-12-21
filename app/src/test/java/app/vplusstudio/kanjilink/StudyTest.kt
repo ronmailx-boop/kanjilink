@@ -64,6 +64,44 @@ class StudyTest {
         assertEquals(1, Study.stats(ctx).streak) // same day: no double count
     }
 
+    /**
+     * Review 15.12.2026 (realme C21-Y, Android 11): 日 stayed for 3 days. The kanji changed only when the
+     * background worker ran, which the phone's battery saver stopped. Now it rotates by elapsed time,
+     * whenever the app is opened or the widget updates.
+     */
+    @Test
+    fun rotatesByElapsedTimeWithoutTheWorker() {
+        val p = Prefs(ctx).apply { onboarded = true; intervalHours = 3; currentSince = 0L }
+        val hour = 3_600_000L
+        val first = Study.current(ctx)
+        assertEquals("日", first.char)
+        val t0 = p.currentSince
+        assertTrue(t0 > 0L)
+        assertEquals(null, Study.rotateIfDue(ctx, now = t0 + 2 * hour)) // not yet
+        val second = Study.rotateIfDue(ctx, now = t0 + 3 * hour)
+        assertTrue(second != null && second.char != "日")
+        assertEquals(second!!.char, Study.current(ctx).char)
+        // Three days without the worker: the first check after that still moves on.
+        assertTrue(Study.rotateIfDue(ctx, now = System.currentTimeMillis() + 72 * hour) != null)
+        // The worker may run a little early (periodic work drifts).
+        val t1 = p.currentSince
+        assertEquals(null, Study.rotateIfDue(ctx, now = t1 + 2 * hour, slackMs = 20 * 60_000L))
+        assertTrue(Study.rotateIfDue(ctx, now = t1 + 3 * hour - 10 * 60_000L, slackMs = 20 * 60_000L) != null)
+        // A shorter interval in Settings applies at once.
+        val t2 = p.currentSince
+        p.intervalHours = 1
+        assertTrue(Study.rotateIfDue(ctx, now = t2 + hour) != null)
+        assertEquals(hour, Study.msUntilRotation(ctx, now = p.currentSince))
+        // Upgrading from 0.3.1 or earlier (no timestamp saved): rotates at the first check.
+        p.currentSince = 0L
+        assertTrue(Study.rotateIfDue(ctx) != null)
+        // Before onboarding nothing rotates.
+        p.onboarded = false
+        p.currentSince = 0L
+        assertEquals(null, Study.rotateIfDue(ctx))
+        p.intervalHours = 3
+    }
+
     @Test
     fun dueCardComesFirstAndNotTheSameTwiceInARow() {
         val a = Study.advance(ctx)

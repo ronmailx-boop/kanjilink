@@ -61,6 +61,8 @@ class MainActivity : ComponentActivity() {
             if (!granted) {
                 prefs.notificationsOn = false
                 loadSettings()
+            } else if (prefs.onboarded && prefs.notificationsOn) {
+                lifecycleScope.launch(Dispatchers.IO) { Outputs.showNotification(this@MainActivity, Study.current(this@MainActivity)) }
             }
         }
 
@@ -86,6 +88,8 @@ class MainActivity : ComponentActivity() {
             ?.takeIf { it == Screen.Settings || it == Screen.About }
             ?.let { if (prefs.onboarded) screen = it }
         loadSettings()
+        // KEEP policy: does nothing when the work exists; re-creates it after a backup restore or if the phone dropped it.
+        if (prefs.onboarded) RotationWorker.schedule(this)
         refresh()
 
         speaker = Speaker(this)
@@ -202,7 +206,14 @@ class MainActivity : ComponentActivity() {
     private fun refresh() {
         lifecycleScope.launch {
             val ctx = this@MainActivity
-            val (k, s) = withContext(Dispatchers.IO) { Study.current(ctx) to Study.stats(ctx) }
+            val (k, s) = withContext(Dispatchers.IO) {
+                // Catch up when the interval has passed but the background worker did not run.
+                Study.rotateIfDue(ctx)?.let { next ->
+                    Outputs.cancelNotification(ctx) // it shows the previous kanji
+                    Outputs.refreshAll(ctx, next, notify = false)
+                }
+                Study.current(ctx) to Study.stats(ctx)
+            }
             val (isNew, preview) = withContext(Dispatchers.IO) { Study.isNew(ctx, k.char) to Study.preview(ctx, k.char) }
             freeLevelDone = withContext(Dispatchers.IO) { Study.freeLevelComplete(ctx) }
             // A new kanji is shown in full; one seen before starts hidden as a small self-test.
@@ -308,6 +319,19 @@ class MainActivity : ComponentActivity() {
                 }
                 if (!ok) {
                     Toast.makeText(this@MainActivity, R.string.wallpaper_failed, Toast.LENGTH_LONG).show()
+                }
+                refresh()
+            }
+        }
+
+        // Make interval / notification / daily-limit changes visible right away instead of at the next worker run.
+        val notificationsTurnedOn = new.notificationsOn && !old.notificationsOn
+        if (!wallpaperChanged && (new.intervalHours != old.intervalHours || new.newPerDay != old.newPerDay || notificationsTurnedOn)) {
+            lifecycleScope.launch {
+                withContext(Dispatchers.IO) {
+                    val next = Study.rotateIfDue(this@MainActivity)
+                    if (next != null) Outputs.refreshAll(this@MainActivity, next, notify = false)
+                    if (notificationsTurnedOn) Outputs.showNotification(this@MainActivity, Study.current(this@MainActivity))
                 }
                 refresh()
             }
