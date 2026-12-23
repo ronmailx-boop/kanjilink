@@ -16,7 +16,10 @@
 - [x] Worker scheduled (KEEP) at every app start; first run = time left until the next rotation.
 - [x] Settings: changing interval / words per day / turning notifications on applies at once (rotates if due, shows the notification).
 - [x] Test `StudyTest.rotatesByElapsedTimeWithoutTheWorker`.
-- [ ] Ron: approve merge -> CI AAB -> Internal testing -> Production; then reply to the review (draft in the session report).
+- [x] 23.12.2026 Ron approved: merged together with branch `rating-prompt` (Google Play In-App Review,
+  `com.google.android.play:review:2.0.2`, `RatingPrompt.kt`: asked once after 7 "I know it" answers; Google decides if the
+  sheet shows) and the kanji.json refresh (KANJIDIC2 2026-350) into one release 0.3.2.
+- [ ] 0.3.2 AAB -> Internal testing (draft); then Ron: Production; then reply to the review (draft in the session report).
 
 **Stopped at (12.12.2026, night):** 0.3.1 (71) **approved and live in Production**. New English "what's new" video (9:16,
 51 s: example words, Listen with the Japanese voice, tap one word, every level free to try), project `video/promo-031/`,
