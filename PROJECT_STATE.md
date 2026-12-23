@@ -3,7 +3,7 @@
 ## Current Focus
 **Stopped at (21.12.2026):** fix for the Play review of 15.12 (3/5, "Jue Viole Grace", realme C21-Y, Android 11, app 0.2.2 (54):
 "same character 日 for 3 days, changing settings changed nothing"). Branch `fix/kanji-rotation-stuck`, versionName **0.3.2**
-(versionCode comes from the CI run number). **Not merged, not uploaded** (waiting for Ron).
+(versionCode comes from the CI run number). Merged and on Internal testing (draft), see below.
 - Cause: the kanji changed **only** when the WorkManager `RotationWorker` ran. realme/OPPO (ColorOS) battery saving stops
   background work for apps that are not whitelisted, so the worker never ran; opening the app or the widget only re-read
   `currentKanji` (日 = first N5 kanji), and Settings changes (interval, words per day, notifications) only rescheduled the worker
@@ -19,7 +19,15 @@
 - [x] 23.12.2026 Ron approved: merged together with branch `rating-prompt` (Google Play In-App Review,
   `com.google.android.play:review:2.0.2`, `RatingPrompt.kt`: asked once after 7 "I know it" answers; Google decides if the
   sheet shows) and the kanji.json refresh (KANJIDIC2 2026-350) into one release 0.3.2.
-- [ ] 0.3.2 AAB -> Internal testing (draft); then Ron: Production; then reply to the review (draft in the session report).
+- [x] 23.12.2026: merged (PR #34, squash 0987da1). CI run 85 built the signed AAB; **0.3.2 (85) uploaded to Internal testing
+  as a draft** with `store/release-notes-0.3.2.md` (5 languages). Verified with `play_check.py`: internal = 0.3.2 (85) draft,
+  production = 0.3.1 (71).
+- [ ] Ron: Internal testing -> Edit release -> Save and publish; check on the phone (kanji changes after the interval, also
+  with the app closed; the widget catches up); then promote to Production; then reply to the review (draft below).
+  Draft reply: "Thank you for reporting this, and sorry for the trouble! You found a real bug: on some phones (realme, OPPO
+  and others) battery saving stopped the kanji from changing, and settings changes didn't apply right away. Version 0.3.2
+  fixes both: the kanji now changes on time and catches up as soon as you open the app or look at the widget. It will reach
+  Google Play soon. If anything still looks wrong, please write to us. We'd love to hear from you."
 
 **Stopped at (12.12.2026, night):** 0.3.1 (71) **approved and live in Production**. New English "what's new" video (9:16,
 51 s: example words, Listen with the Japanese voice, tap one word, every level free to try), project `video/promo-031/`,
