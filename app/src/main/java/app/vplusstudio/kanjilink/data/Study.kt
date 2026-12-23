@@ -137,7 +137,34 @@ object Study {
             }
         }
         prefs.currentKanji = pick.char
+        prefs.currentSince = now
         return pick
+    }
+
+    /**
+     * Moves to the next kanji when the current one has been shown for the chosen interval.
+     * Rotation is based on the time the kanji was picked, not only on the background worker, so it
+     * catches up whenever the app is opened or the widget updates, also on phones that stop
+     * background work (realme / OPPO / Xiaomi battery savers) or after a restore from backup.
+     * [slackMs] lets the worker rotate a little early, since periodic work drifts.
+     * Returns the new kanji, or null when it is not time yet.
+     */
+    @Synchronized
+    fun rotateIfDue(context: Context, now: Long = System.currentTimeMillis(), slackMs: Long = 0L): Kanji? {
+        val prefs = Prefs(context)
+        if (!prefs.onboarded) return null
+        val since = prefs.currentSince
+        val intervalMs = prefs.intervalHours.coerceAtLeast(1) * 60 * MINUTE
+        val due = prefs.currentKanji == null || since <= 0L || since > now || now - since >= intervalMs - slackMs
+        return if (due) advance(context) else null
+    }
+
+    /** Milliseconds until [rotateIfDue] will rotate (0 when due now). */
+    fun msUntilRotation(context: Context, now: Long = System.currentTimeMillis()): Long {
+        val prefs = Prefs(context)
+        val since = prefs.currentSince
+        if (since <= 0L || since > now) return 0L
+        return (since + prefs.intervalHours.coerceAtLeast(1) * 60 * MINUTE - now).coerceAtLeast(0L)
     }
 
     /** Days until the next review if the answer is "I know it". */
@@ -185,6 +212,7 @@ object Study {
             old.copy(due = now + 10 * MINUTE, intervalDays = 0.0, ease = max(1.3, old.ease - 0.2), reps = old.reps + 1)
         }
         cards[char] = updated
+        if (known) app.vplusstudio.kanjilink.RatingPrompt.bump(context, "known")
         save(context, cards)
         touchStreak(context)
         return if (known) formatDays(context, updated.intervalDays) else context.getString(R.string.time_10_min)

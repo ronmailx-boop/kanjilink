@@ -1,6 +1,26 @@
 # Kanjilink: Project State
 
 ## Current Focus
+**Stopped at (21.12.2026):** fix for the Play review of 15.12 (3/5, "Jue Viole Grace", realme C21-Y, Android 11, app 0.2.2 (54):
+"same character 日 for 3 days, changing settings changed nothing"). Branch `fix/kanji-rotation-stuck`, versionName **0.3.2**
+(versionCode comes from the CI run number). **Not merged, not uploaded** (waiting for Ron).
+- Cause: the kanji changed **only** when the WorkManager `RotationWorker` ran. realme/OPPO (ColorOS) battery saving stops
+  background work for apps that are not whitelisted, so the worker never ran; opening the app or the widget only re-read
+  `currentKanji` (日 = first N5 kanji), and Settings changes (interval, words per day, notifications) only rescheduled the worker
+  with a full initial delay, so nothing visible changed. Also: after a backup restore the prefs come back but the worker does not
+  (it was scheduled only at onboarding).
+- [x] `Prefs.currentSince` + `Study.rotateIfDue()` / `msUntilRotation()`: rotation by elapsed time since the kanji was picked
+  (0 = old install: rotates at the first check, so stuck users move on right after updating).
+- [x] Catch-up when the app opens (`MainActivity.refresh`), and in the widget (`updatePeriodMillis` 0 -> 30 min; `onUpdate`
+  rotates when due and posts the notification). Worker uses `rotateIfDue` with 20 min slack (no double rotation).
+- [x] Worker scheduled (KEEP) at every app start; first run = time left until the next rotation.
+- [x] Settings: changing interval / words per day / turning notifications on applies at once (rotates if due, shows the notification).
+- [x] Test `StudyTest.rotatesByElapsedTimeWithoutTheWorker`.
+- [x] 23.12.2026 Ron approved: merged together with branch `rating-prompt` (Google Play In-App Review,
+  `com.google.android.play:review:2.0.2`, `RatingPrompt.kt`: asked once after 7 "I know it" answers; Google decides if the
+  sheet shows) and the kanji.json refresh (KANJIDIC2 2026-350) into one release 0.3.2.
+- [ ] 0.3.2 AAB -> Internal testing (draft); then Ron: Production; then reply to the review (draft in the session report).
+
 **Stopped at (12.12.2026, night):** 0.3.1 (71) **approved and live in Production**. New English "what's new" video (9:16,
 51 s: example words, Listen with the Japanese voice, tap one word, every level free to try), project `video/promo-031/`,
 **public on YouTube**: https://www.youtube.com/watch?v=metPCklKF4g (Ron approved), added to the playlist PLc3dU03OCBh8.

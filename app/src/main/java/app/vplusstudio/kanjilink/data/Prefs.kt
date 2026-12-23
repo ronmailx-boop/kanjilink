@@ -69,6 +69,11 @@ class Prefs(context: Context) {
         get() = p.getString("currentKanji", null)
         set(v) = p.edit().putString("currentKanji", v).apply()
 
+    /** When [currentKanji] was picked (epoch ms). 0 = unknown (before 0.3.2): the next check rotates. */
+    var currentSince: Long
+        get() = p.getLong("currentSince", 0L)
+        set(v) = p.edit().putLong("currentSince", v).apply()
+
     var streak: Int
         get() = p.getInt("streak", 0)
         set(v) = p.edit().putInt("streak", v).apply()
